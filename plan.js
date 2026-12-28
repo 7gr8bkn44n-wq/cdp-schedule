@@ -17,7 +17,7 @@ const due=(base,sched,today,slot)=>{const by={},o=[];for(const d of sched.sched|
   if(r.at>'1'&&add(r.at,1)==today&&r.e>=today&&![14,7,1].some(x=>add(r.s,-x)==today)&&add(r.e,-1)!=today)put('new','todo','일정이 나왔습니다',when);
   if(!r.x)continue;
   if(ex){if(month(r.x)==today)put('x30','all','시험 한 달 전','시험 '+md(r.x));if(add(r.x,-14)==today)put('x14','all','시험 2주 전','시험 '+md(r.x));if(add(r.x,-1)==today)put('x1','all','내일 시험','')}
-  else{if(add(r.x,-1)==today)put('t1','all','내일 연수 시작','연수 '+md(r.x)+(r.f?`~${md(r.f)}`:''));if(r.f&&today>=r.x&&today<=r.f&&today!=r.x&&(dow(today)==2||dow(today)==4))put('t2','done','연수 잘 듣고 계신가요?',`${md(r.f)}까지입니다. 남은 강의를 확인하세요.`)}}}
+  else{if(add(r.x,-1)==today)put('t1','all','내일 연수 시작','연수 '+md(r.x)+(r.f?`~${md(r.f)}`:''));if(r.f&&today>=r.x&&today<=r.f&&today!=r.x&&(dow(today)==2||dow(today)==4))put('t2','done','연수 진행 중',`${md(r.f)}까지입니다. 남은 강의를 확인하세요.`)}}}
  return o};
 const mine=(items,picks)=>items.filter(i=>{const p=picks.find(p=>p.c==i.c);if(!p)return false;const d=p.done.includes(i.k);return i.w=='all'||(i.w=='done')==d});
 const kst=t=>{const d=new Date(t+324e5);return{today:d.toISOString().slice(0,10),slot:d.getUTCHours()<10?'a':'b'}};
