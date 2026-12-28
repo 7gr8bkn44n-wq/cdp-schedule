@@ -1,6 +1,6 @@
 // 인터넷이 되면 새 파일을, 안 되면 마지막으로 받은 파일을 쓴다
 importScripts('plan.js');
-const C='cdp-5',F=['./','app.json','plan.js','manifest.webmanifest','icon-192.png','icon-180.png'];
+const C='cdp-5',F=['./','app.json','plan.js','manifest.webmanifest','icon-192.png','icon-180.png','badge-96.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C&&x!='cdp-key').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.pathname.includes('/ics/')||u.pathname.endsWith('sched.json'))return;
@@ -9,7 +9,7 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
 // 알림: 서버는 깨우기만 하고, 내용은 이 기기에 저장된 관심 과정과 메모로 만든다
 const kv=()=>new Promise((y,n)=>{const r=indexedDB.open('cdp',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
 const get=async k=>{const d=await kv();return new Promise((y,n)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)})};
-const note=(t,b,tag)=>self.registration.showNotification(t,{body:b,tag,icon:'icon-192.png',badge:'icon-192.png',lang:'ko'});
+const note=(t,b,tag)=>self.registration.showNotification(t,{body:b,tag,icon:'icon-192.png',badge:'badge-96.png',lang:'ko'});
 self.addEventListener('push',e=>e.waitUntil((async()=>{try{
  const T=await get('test'),pre=T?.next&&Date.now()-T.t<300000;if(!pre&&Date.now()-(T||0)<300000)return note('알림이 잘 옵니다','이렇게 접수일과 시험일을 알려드립니다.','test');
  const j=f=>fetch(f+'?'+Date.now(),{cache:'no-store'}).then(r=>r.json()),[base,sched]=await Promise.all([j('base.json'),j('sched.json')]),picks=await get('picks')||[],memo=await get('memo')||{};
@@ -19,7 +19,7 @@ self.addEventListener('push',e=>e.waitUntil((async()=>{try{
  const tail=pre?`\n(미리보기: ${CDP.md(today)} 오전 ${slot=='a'?'8:30':'11:30'}에 올 알림)`:'';
  for(const i of L)if(i.t=='x1')i.b=memo[i.c+'|'+i.k]||'수험표에서 시험 장소와 시간을 확인하고 신분증을 챙기세요.';
  if(L.length==1){const i=L[0];return note(`${i.n} ${i.r}`.trim()+' '+i.h,i.b+tail,today+slot)}
- if(L.length)return note(`챙길 일정 ${L.length}건`,L.map(i=>`${i.n} ${i.r}`.trim()+': '+i.h+(i.t=='x1'?' ('+i.b+')':'')).join('\n')+tail,today+slot)
+ if(L.length)return note(`확인할 일정 ${L.length}건`,L.map(i=>`${i.n} ${i.r}`.trim()+': '+i.h+(i.t=='x1'?' ('+i.b+')':'')).join('\n')+tail,today+slot)
  }catch{}
- return note('CDP 일정을 확인하세요','관심 과정에 챙길 일정이 있습니다.','cdp')})()));
+ return note('CDP 일정을 확인하세요','관심 과정에 확인할 일정이 있습니다.','cdp')})()));
 self.addEventListener('notificationclick',e=>{e.notification.close();e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(w=>w[0]?w[0].focus():self.clients.openWindow('./')))});
