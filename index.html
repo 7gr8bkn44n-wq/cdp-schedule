@@ -36,20 +36,21 @@ input,button,.b{display:block;width:100%;font:inherit;border:0;border-radius:14p
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}};
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||navigator.platform=='MacIntel'&&navigator.maxTouchPoints>1,home=navigator.standalone||matchMedia('(display-mode:standalone)').matches;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-// 링크 안의 열쇠(k)로 잠긴 화면을 푼다. 홈 화면 앱은 사파리와 저장 공간이 달라 주소, 공용 캐시, 직접 입력 순으로 찾는다
+// 링크 안의 열쇠(k)로 잠긴 화면을 푼다. 홈 화면 앱은 사파리와 저장 공간이 달라 주소, 쿠키(추가할 때 앱으로 복사됨), 공용 캐시 순으로 찾고, 모두 없을 때만 입력받는다
+const ck=()=>document.cookie.match(/(?:^|; )cdpk=([a-z0-9]+)/)?.[1]||'',setck=v=>{try{document.cookie=`cdpk=${v};path=${new URL('./',location.href).pathname};max-age=31536000;samesite=lax${location.protocol=='https:'?';secure':''}`}catch{}};
 const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))),norm=s=>(String(s).match(/[?#&]k=([^&#\s]+)/)?.[1]||String(s)).toLowerCase().replace(/[^a-z0-9]/g,'');let P;
 const KU='./link-key',cget=async()=>{try{return await(await(await caches.open('cdp-key')).match(KU))?.text()||''}catch{return''}},cput=async v=>{try{await(await caches.open('cdp-key')).put(KU,new Response(v))}catch{}};
 const derive=async c=>crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:u8(P.salt),iterations:P.iter},await crypto.subtle.importKey('raw',new TextEncoder().encode(c),'PBKDF2',false,['deriveBits']),256);
 const LK=/[?#&]k=/.test(location.href)?norm(location.href):'';
 const read=async raw=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(P.iv)},await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),u8(P.data)));
 const draw=h=>{document.open();document.write(h);document.close();mfest()};
-const tryCode=async c=>{const raw=await derive(c),h=await read(raw);put('cdp.key',b64(raw));await cput(c);draw(h)};
+const tryCode=async c=>{const raw=await derive(c),h=await read(raw);put('cdp.key',b64(raw));setck(c);await cput(c);draw(h)};
 $('f').onsubmit=async e=>{e.preventDefault();const b=$('go');b.disabled=true;b.textContent='여는 중';$('m').textContent='';try{await tryCode(norm($('c').value))}catch{b.disabled=false;b.textContent='열기';$('m').textContent='링크나 비밀번호가 맞지 않습니다.';$('c').select()}};
 const load=async()=>{try{return P=P||await(await fetch('app.json')).json()}catch{}};
-const start=async()=>{if(!await load())return show('err');const k=get('cdp.key');if(k)try{return draw(await read(u8(k)))}catch{put('cdp.key',null)}for(const c of[LK,await cget()])if(c)try{return await tryCode(c)}catch{}show('lock')};
+const start=async()=>{if(!await load())return show('err');const k=get('cdp.key');if(k)try{return draw(await read(u8(k)))}catch{put('cdp.key',null)}for(const c of[LK,ck(),await cget()])if(c)try{return await tryCode(c)}catch{}show('lock')};
 const steps=n=>{$('s26').hidden=!n;$('s18').hidden=!!n};$('alt').onclick=()=>steps($('s26').hidden);
 $('skip').onclick=()=>{put('cdp.web','1');start()};
 const mfest=()=>{if(!ios&&LK)fetch('manifest.webmanifest').then(r=>r.json()).then(m=>{const a=u=>new URL(u,location.href).href;m.start_url=a('./?k='+LK);m.scope=a('./');m.id=a('./');m.icons.forEach(i=>i.src=a(i.src));const e=document.querySelector('link[rel=manifest]');if(e)e.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))}).catch(()=>{})};mfest();
-if(LK)cput(LK);
+if(LK){setck(LK);cput(LK)}else if(!home)cget().then(c=>c&&setck(c));
 if(ios&&!home&&!get('cdp.web')&&(LK||!get('cdp.key'))){if(!LK){start();return}if(/KAKAOTALK/i.test(ua)){$('kk').hidden=false;$('alt').hidden=true;$('ko').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}else steps(+(ua.match(/Version\/(\d+)/)||[])[1]>=26||!/Version\//.test(ua));show('add')}else start()})();
 </script></body></html>
