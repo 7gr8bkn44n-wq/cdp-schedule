@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""한국금융연수원(과정별 페이지, 자격시험)과 금융투자협회(시험)의 공식 일정을 읽어 base.json·sched.json과 비교한다.
+
+  python3 check_schedule.py            비교만 한다
+  python3 check_schedule.py --write    새로 나왔거나 바뀐 일정을 sched.json에 넣는다
+
+이미 있는 일정은 지우지 않는다. 바뀌지 않은 일정의 at(반영한 날)도 건드리지 않는다.
+연수일정 달력에는 다음 해 과정이 거의 나오지 않으므로 과정 번호(kbi_codes.json)로 한 과정씩 확인한다.
+끝날 때 '확인할 과정'과 '읽은 과정' 수를 비교해 못 읽은 것을 이름으로 알리고, 하나라도 못 읽으면 종료 코드 2를 돌려준다.
+"""
+import json, os, re, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timedelta, timezone
+from make_ics import merge, rk
+here = os.path.dirname(os.path.abspath(__file__))
+load = lambda f: json.load(open(f'{here}/{f}', encoding='utf-8'))
+TODAY = datetime.now(timezone(timedelta(hours=9))).strftime('%Y-%m-%d')
+YEARS = [y for y in (int(TODAY[:4]), int(TODAY[:4]) + 1) if y >= 2027]
+MAX_CHANGED = 5   # 확정 일정이 이보다 많이 바뀌어 보이면 읽기 오류일 수 있어 쓰지 않는다
+KBI = 'https://www.kbi.or.kr/platformWeb/'
+QUAL = {'신용분석사': '신용분석사', '여신심사역': '여신심사역', '국제금융역': '국제금융역', '자산관리사(FP)': '자산관리사FP(금융연수원-공인)',
+        '신용위험분석사(CRA)': 'CRA(신용위험분석사)', '외환전문역Ⅰ종': '외환전문역(1종)', '외환전문역Ⅱ종': '외환전문역(2종)'}
+KOFIA = {'FCF008': '펀드투자권유자문인력', 'FCD006': '파생상품투자권유자문인력', 'FWM006': '투자자산운용사', 'FWD003': 'FRM(한국금융투자협회)'}
+
+
+def post(url, **d):
+    """세 번까지 다시 시도한다. 연결이 안 되면 예외를 낸다."""
+    for i in range(3):
+        try:
+            r = urllib.request.Request(url, urllib.parse.urlencode(d).encode(), {'User-Agent': 'Mozilla/5.0', 'X-Requested-With': 'XMLHttpRequest'})
+            return urllib.request.urlopen(r, timeout=20).read().decode('utf-8', 'replace')
+        except Exception:
+            if i == 2: raise
+            time.sleep(2 * i + 1)
+
+
+def day(s):
+    s = re.sub(r'\D', '', s or '')[:8]
+    return datetime.strptime(s, '%Y%m%d').strftime('%Y-%m-%d') if len(s) == 8 else ''
+
+
+def plain(s): return re.sub(r'\((통신|사이버|사)\)|[^0-9A-Za-z가-힣]', '', s)
+
+
+def course(n, code, known):
+    """한 과정의 모든 기수. 없는 기수는 JSON이 아닌 안내 화면이 온다."""
+    out, bad = [], []
+    for y in YEARS:
+        want = max([int(m.group()) for r in known if r['s'][:4] in (str(y - 1), str(y)) and r['x'][:4] == str(y) and (m := re.match(r'\d+', r['r']))] or [0])
+        k = miss = 0
+        while miss < 2 or k < want:   # 한 기수가 비어 있어도 다음 기수까지 본다
+            k += 1
+            t = post(KBI + 'TrainList.do?cmd=trainCourseDetail', i_tran='02500' + code[0], i_cour=code[1:], d_opn_yy=y, o_sim_num=k)
+            try: d = json.loads(t)
+            except ValueError: miss += 1; continue
+            d = d.get('data', d.get('ds', d)); d = d[0] if isinstance(d, list) and d else d
+            if not d or str(d.get('O_SIM_NUM', '')).strip() != str(k) or not (d.get('D_OPN') or '').startswith(str(y)): miss += 1; continue
+            miss = 0
+            a, b = plain(n), plain(d['N_COUR'])
+            if not (b.startswith(a) or n.startswith('(부산)')): bad.append(f"과정 이름이 다름: {d['N_COUR']}"); continue
+            out.append({'n': n, 'r': f'{k}기', 's': day(d['D_TKLC_STR']), 'e': day(d['D_TKLC_END']), 'x': day(d['D_OPN']), 'f': day(d['D_LECT_END']), 'src': '한국금융연수원'})
+    return out, bad
+
+
+def quals():
+    out = []
+    for y in YEARS:
+        for d in json.loads(post(KBI + 'Qual.do?cmd=qualTestScheduleList', l_pageno=1, l_listscale=300, p_sortorder='QUAL_TYPE, D_YY, I_QLFN, Q_NUM', p_dYy=y, p_qualType='', p_nQlfn=''))['ds']:
+            n = QUAL.get(d['N_QLFN'].strip()); p = [re.sub(r'\D', '', v) for v in d['D_INT_ACPT_DT'].split('~')]; x = re.sub(r'\D', '', d['D_OF_APPR'])
+            if not n: continue
+            r = str(d['Q_SEQ']).strip(); r = f'{r[:-1]}회{r[-1]}차' if n.startswith('CRA') else r + '회'
+            s, e, x = [day(f'{y}{v}') if len(v) == 4 else '' for v in (p + ['', ''])[:2] + [x]]
+            if s > x: s = f'{y - 1}{s[4:]}'
+            if e > x: e = f'{y - 1}{e[4:]}'
+            out.append({'n': n, 'r': r, 's': s, 'e': e, 'x': x, 'f': '', 'src': '한국금융연수원'})
+    return out
+
+
+def kofia(code):
+    L = json.loads(post('https://license.kofia.or.kr/examInfo/ajax/examYearlyMstInfo.do', rcptSttType='ALL', licenseCd=code))['examSchedList']
+    return [{'n': KOFIA[code], 'r': f"{d['timeCnt']}회", 's': day(d['receiptSrtDtTm']), 'e': day(d['receiptEndDtTm']), 'x': day(d['examinationDt']), 'f': '', 'src': '금융투자협회'}
+            for d in L if d['licenseCd'] == code and d['examinationDt'][:4] >= '2027']
+
+
+def main():
+    base, sj, codes = load('base.json'), load('sched.json'), load('kbi_codes.json')
+    cur = {n: [r for r in merge(o['r'], [d for d in sj['sched'] if d['n'] == n]) if r.get('s')] for n, o in base.items()}
+    found, unread, odd = [], {}, []
+
+    def one(n):
+        try: return n, *course(n, codes[n], cur[n]), ''
+        except Exception as e: return n, [], [], repr(e)[:80]
+    def exam(names, f):
+        try: return f(), {}
+        except Exception as e: return [], {n: repr(e)[:80] for n in names}
+    with ThreadPoolExecutor(8) as t:   # 과정마다 2~5번 읽는다. 전체 2~4분
+        tests = [t.submit(exam, QUAL.values(), quals)] + [t.submit(exam, [KOFIA[c]], lambda c=c: kofia(c)) for c in KOFIA]
+        for n, L, bad, err in t.map(one, codes):
+            found += L; odd += [f'{n}: {b}' for b in bad]
+            if err: unread[n] = err
+        for x in tests: L, u = x.result(); found += L; unread.update(u)
+
+    # 공식 페이지가 회차 번호를 잘못 적은 경우(2026-12-29 외환전문역Ⅰ종 60회가 59회로 표시됨): 날짜가 앱과 모두 같으면 앱의 회차로 본다
+    note = []; ymd = lambda r: [r['s'], r['e'], r['x']]
+    for d in found:
+        hit = next((r for r in cur[d['n']] if ymd(r) == ymd(d)), None)
+        if hit and rk(hit['r']) != rk(d['r']): note.append(f"{d['n']}: 공식 페이지는 {d['r']}, 앱은 {hit['r']} (날짜는 같음)"); d['r'] = hit['r']
+    twice = {k for k in ((d['n'], rk(d['r'])) for d in found) if sum((d['n'], rk(d['r'])) == k for d in found) > 1}
+    odd += [f'{n} {r}: 같은 회차가 두 번 나옴' for n, r in twice]; found = [d for d in found if (d['n'], rk(d['r'])) not in twice]
+
+    # 앱에 확정으로 있는 회차가 공식 페이지에서 안 보이면 그 과정은 제대로 읽은 것이 아니다
+    targets = [*codes, *QUAL.values(), *KOFIA.values()]; seen = {(d['n'], rk(d['r'])) for d in found}
+    for n in targets:
+        lost = [r['r'] for r in cur[n] if r['x'] >= TODAY and (n, rk(r['r'])) not in seen]
+        if lost and n not in unread: unread[n] = '앱에 있는 회차가 공식 페이지에서 안 보임: ' + ', '.join(lost)
+
+    new, changed = [], []
+    for d in found:
+        old = next((r for r in cur[d['n']] if rk(r['r']) == rk(d['r'])), None)
+        if not (d['s'] and d['e'] and d['x'] and d['s'] <= d['e'] <= d['x'] and (not d['f'] or d['x'] <= d['f'])):
+            odd.append(f"{d['n']} {d['r']}: 날짜가 비었거나 순서가 이상함 {d['s']}~{d['e']}, {d['x']}"); continue
+        if not old:
+            if d['e'] >= TODAY: new.append(d)
+        elif [old['s'], old['e'], old['x']] != [d['s'], d['e'], d['x']]:
+            if d['x'] >= TODAY: changed.append((old, d))
+        elif d['f'] and d['f'] != old.get('f') and d['f'] >= TODAY: changed.append((old, d))
+
+    line = lambda d: f"{d['n']} {d['r']} 접수 {d['s']}~{d['e']}, 시작 {d['x']}" + (f"~{d['f']}" if d.get('f') else '')
+    print(f'확인할 과정 {len(targets)}개, 읽은 과정 {len(targets) - len(unread)}개, 공식 일정 {len(found)}개')
+    none = [n for n in codes if n not in unread and not any(d['n'] == n for d in found)]
+    print(f'{YEARS} 일정이 아직 없는 연수 {len(none)}개: ' + ', '.join(none))
+    for t, L in (('못 읽은 과정', [f'{n}: {e}' for n, e in unread.items()]), ('사람이 볼 것', odd), ('참고', note), ('새 일정', map(line, new)),
+                 ('바뀐 일정', [f'{line(a | {"n": d["n"]})} → {line(d)}' for a, d in changed])):
+        L = list(L); print(f'{t} {len(L)}개'); [print('  -', x) for x in L]
+    rest = [n for n in base if n not in targets]
+    print(f'이 도구로 확인하지 않는 과정 {len(rest)}개: ' + ', '.join(rest))
+    if '--write' in sys.argv:
+        add = new[:]
+        if len(changed) <= MAX_CHANGED: add += [d for _, d in changed]
+        else: print(f'바뀐 일정이 {MAX_CHANGED}개를 넘어 바뀐 것은 쓰지 않았습니다. 새 일정만 넣습니다.')
+        before = len(sj['sched'])
+        for d in add:
+            i = next((i for i, o in enumerate(sj['sched']) if o['n'] == d['n'] and rk(o['r']) == rk(d['r'])), None)
+            was = sj['sched'][i] if i is not None else next((r for r in cur[d['n']] if rk(r['r']) == rk(d['r'])), None)
+            same = was and all(was.get(k, '') == d[k] for k in 'sex')   # 종료일만 채울 때는 '새 일정' 알림이 가지 않게 at을 그대로 둔다
+            d = {k: d[k] for k in 'nrsexf' if d[k]} | {'at': was.get('at', '') if same else TODAY, 'src': d['src']}
+            if i is None: sj['sched'].append(d)
+            else: sj['sched'][i] = d
+        assert len(sj['sched']) >= before
+        if add: sj['updated'] = TODAY
+        if not unread: sj['checked'] = TODAY
+        head = ''.join(f' {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},\n' for k, v in sj.items() if k != 'sched')
+        with open(f'{here}/sched.json', 'w', encoding='utf-8') as f:
+            f.write('{\n' + head + ' "sched": [\n' + ',\n'.join('  ' + json.dumps(d, ensure_ascii=False) for d in sj['sched']) + '\n ]\n}\n')
+        print(f"sched.json: {before}개 → {len(sj['sched'])}개")
+    return 2 if unread else 0
+
+
+if __name__ == '__main__': sys.exit(main())

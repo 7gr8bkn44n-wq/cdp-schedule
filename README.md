@@ -11,5 +11,6 @@
 | `plan.js` | 어느 날 무엇을 알릴지 정하는 규칙 (앱과 서버가 함께 씀) |
 | `server/` | 웹앱 알림 서버 (Cloudflare Workers + D1). 기기 알림 주소, 관심 과정 코드, 신청한 회차만 저장 |
 | `make_ics.py` | 위 두 파일로 `ics/`의 구독용 캘린더를 다시 만듭니다. `sched.json`을 바꾼 뒤 실행하세요 |
+| `check_schedule.py`, `kbi_codes.json` | 한국금융연수원(과정별 페이지, 자격시험)과 금융투자협회의 공식 일정을 읽어 빠진 것과 바뀐 것을 찾습니다. 확인할 과정 수와 읽은 과정 수를 비교하고, `--write`를 붙이면 `sched.json`에 넣습니다 |
 
 `sched.json`의 `checked`는 공고를 마지막으로 확인한 날, `updated`는 일정이 마지막으로 바뀐 날, `notice`는 앱 위쪽 안내 문구입니다.
