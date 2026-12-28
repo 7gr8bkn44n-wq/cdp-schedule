@@ -1,0 +1,107 @@
+// CDP 일정 알림 서버 (Cloudflare Workers + D1)
+// 저장하는 것: 기기의 알림 주소, 관심 과정 코드, 신청한 회차. 이름·사번·메모는 받지 않는다.
+import '../../plan.js';
+const { CDP } = globalThis, te = new TextEncoder(), S = crypto.subtle;
+const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const un = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length } return o };
+const HOST = /^(web\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
+const BATCH = 45;
+
+let ready;
+const init = env => ready ??= env.DB.batch([
+  'CREATE TABLE IF NOT EXISTS conf(k TEXT PRIMARY KEY, v TEXT)',
+  "CREATE TABLE IF NOT EXISTS sub(id TEXT PRIMARY KEY, ep TEXT NOT NULL, body TEXT NOT NULL, sent TEXT NOT NULL DEFAULT '', tst INTEGER NOT NULL DEFAULT 0, upd INTEGER NOT NULL)",
+  'CREATE TABLE IF NOT EXISTS pick(sub TEXT NOT NULL, c TEXT NOT NULL, done TEXT NOT NULL, PRIMARY KEY(sub, c)) WITHOUT ROWID',
+  'CREATE INDEX IF NOT EXISTS pick_c ON pick(c)'
+].map(q => env.DB.prepare(q))).catch(e => { ready = null; throw e });
+
+// 알림 서비스에 신분을 밝히는 열쇠. 처음 실행될 때 만들어 데이터베이스에 보관한다
+let keys;
+const vapid = async env => {
+  if (keys) return keys;
+  const read = () => env.DB.prepare("SELECT v FROM conf WHERE k='vapid'").first('v');
+  let v = await read();
+  if (!v) {
+    const p = await S.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+    await env.DB.prepare("INSERT OR IGNORE INTO conf VALUES('vapid', ?)").bind(JSON.stringify({ pub: b64u(await S.exportKey('raw', p.publicKey)), jwk: await S.exportKey('jwk', p.privateKey) })).run();
+    v = await read();
+  }
+  const o = JSON.parse(v);
+  return keys = { pub: o.pub, key: await S.importKey('jwk', o.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']) };
+};
+const auth = async (env, aud, memo) => memo[aud] ??= (async () => {
+  const k = await vapid(env), e = o => b64u(te.encode(JSON.stringify(o)));
+  const h = e({ typ: 'JWT', alg: 'ES256' }) + '.' + e({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: env.APP + '/cdp-schedule/' });
+  return `vapid t=${h}.${b64u(await S.sign({ name: 'ECDSA', hash: 'SHA-256' }, k.key, te.encode(h)))}, k=${k.pub}`;
+})();
+
+// RFC 8291. 내용은 늘 '1'(깨우기 신호)이라 등록할 때 한 번만 암호화해 두고 다시 쓴다
+export const seal = async (p256dh, authKey, text) => {
+  const ua = un(p256dh), sec = un(authKey), pair = await S.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, true, ['deriveBits']);
+  const as = new Uint8Array(await S.exportKey('raw', pair.publicKey)), salt = crypto.getRandomValues(new Uint8Array(16));
+  const dh = await S.deriveBits({ name: 'ECDH', public: await S.importKey('raw', ua, { name: 'ECDH', namedCurve: 'P-256' }, false, []) }, pair.privateKey, 256);
+  const hk = async (ikm, salt, info, n) => new Uint8Array(await S.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info }, await S.importKey('raw', ikm, 'HKDF', false, ['deriveBits']), n * 8));
+  const ikm = await hk(dh, sec, cat(te.encode('WebPush: info\0'), ua, as), 32);
+  const key = await S.importKey('raw', await hk(ikm, salt, te.encode('Content-Encoding: aes128gcm\0'), 16), 'AES-GCM', false, ['encrypt']);
+  const ct = new Uint8Array(await S.encrypt({ name: 'AES-GCM', iv: await hk(ikm, salt, te.encode('Content-Encoding: nonce\0'), 12) }, key, cat(te.encode(text), new Uint8Array([2]))));
+  return b64u(cat(salt, new Uint8Array([0, 0, 16, 0, 65]), as, ct));
+};
+const push = async (env, s, memo) => (await fetch(s.ep, { method: 'POST', body: un(s.body), headers: { Authorization: await auth(env, new URL(s.ep).origin, memo), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '28800', Urgency: 'high' } })).status;
+const drop = (env, id) => env.DB.batch([env.DB.prepare('DELETE FROM sub WHERE id=?').bind(id), env.DB.prepare('DELETE FROM pick WHERE sub=?').bind(id)]);
+const idOf = async ep => b64u(await S.digest('SHA-256', te.encode(ep)));
+
+const run = async (env, now) => {
+  const { today, slot } = CDP.kst(now), j = f => fetch(env.DATA + f + '?' + now).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json() });
+  const [base, sched] = await Promise.all([j('base.json'), j('sched.json')]), items = CDP.due(base, sched, today, slot);
+  if (!items.length) return { today, slot, items: 0 };
+  await init(env);
+  const { results } = await env.DB.prepare("SELECT s.id, s.ep, s.body, json_group_array(json_object('c', p.c, 'done', p.done)) AS ps FROM sub s JOIN pick p ON p.sub=s.id WHERE s.sent<>?1 AND p.c IN (SELECT value FROM json_each(?2)) GROUP BY s.id LIMIT " + BATCH)
+    .bind(today + slot, JSON.stringify([...new Set(items.map(i => i.c))])).all();
+  const memo = {}, ok = [], count = {};
+  await Promise.all(results.map(async s => {
+    const picks = JSON.parse(s.ps).map(p => ({ c: p.c, done: p.done ? p.done.split(',') : [] }));
+    if (!CDP.mine(items, picks).length) return ok.push(s.id);
+    const st = await push(env, s, memo).catch(() => 0); count[st] = (count[st] || 0) + 1;
+    if (st == 404 || st == 410) await drop(env, s.id); else if (st >= 200 && st < 300) ok.push(s.id);
+  }));
+  if (ok.length) await env.DB.prepare('UPDATE sub SET sent=?1 WHERE id IN (SELECT value FROM json_each(?2))').bind(today + slot, JSON.stringify(ok)).run();
+  return { today, slot, items: items.length, picked: results.length, status: count };
+};
+
+const handle = async (req, env) => {
+  const url = new URL(req.url), extra = env.TEST_HOST || '';
+  if (req.method == 'GET' && url.pathname == '/key') { await init(env); return { key: (await vapid(env)).pub } }
+  if (extra && url.pathname == '/run') return run(env, +url.searchParams.get('t')); // 내 컴퓨터에서 시험할 때만
+  if (req.method != 'POST' || req.headers.get('Origin') != env.APP) return [403, 'no'];
+  const raw = await req.text(); if (raw.length > 20000) return [413, 'big'];
+  let b, ep; try { b = JSON.parse(raw); ep = new URL(b.endpoint) } catch { return [400, 'bad'] }
+  if (b.endpoint.length > 1000 || !(ep.protocol == 'https:' && HOST.test(ep.hostname) || extra && ep.host == extra)) return [400, 'endpoint'];
+  await init(env); const id = await idOf(b.endpoint), q = (s, ...a) => env.DB.prepare(s).bind(...a);
+  if (url.pathname == '/unsub') { await drop(env, id); return { ok: 1 } }
+  if (url.pathname == '/test') {
+    const s = await q('SELECT * FROM sub WHERE id=?', id).first(); if (!s) return [404, 'none'];
+    if (Date.now() - s.tst < 20000) return [429, 'wait'];
+    await q('UPDATE sub SET tst=? WHERE id=?', Date.now(), id).run();
+    const st = await push(env, s, {}); if (st == 404 || st == 410) await drop(env, id);
+    return st < 300 ? { ok: 1 } : [502, 'push ' + st];
+  }
+  if (url.pathname == '/sub') {
+    const picks = b.picks; if (!Array.isArray(picks) || picks.length > 250 || !picks.every(p => /^[a-z0-9]{1,8}$/.test(p?.c) && Array.isArray(p.done) && p.done.length < 20 && p.done.every(d => typeof d == 'string' && d.length < 21 && !d.includes(',')))) return [400, 'picks'];
+    const old = await q('SELECT 1 FROM sub WHERE id=?', id).first();
+    let body = ''; if (!old) try { if (un(b.keys.p256dh).length != 65 || un(b.keys.auth).length != 16) throw 0; body = await seal(b.keys.p256dh, b.keys.auth, '1') } catch { return [400, 'keys'] }
+    await env.DB.batch([old ? q('UPDATE sub SET upd=? WHERE id=?', Date.now(), id) : q('INSERT OR REPLACE INTO sub(id, ep, body, upd) VALUES(?,?,?,?)', id, b.endpoint, body, Date.now()),
+      q('DELETE FROM pick WHERE sub=?', id), q("INSERT OR REPLACE INTO pick SELECT ?1, json_extract(value,'$.c'), json_extract(value,'$.d') FROM json_each(?2)", id, JSON.stringify(picks.map(p => ({ c: p.c, d: p.done.join(',') }))))]);
+    return { ok: 1 };
+  }
+  return [404, 'no'];
+};
+export default {
+  async fetch(req, env) {
+    const h = { 'Access-Control-Allow-Origin': env.APP, 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', 'Cache-Control': 'no-store', Vary: 'Origin' };
+    if (req.method == 'OPTIONS') return new Response(null, { headers: h });
+    try { const r = await handle(req, env); return Array.isArray(r) ? Response.json({ error: r[1] }, { status: r[0], headers: h }) : Response.json(r, { headers: h }) }
+    catch (e) { console.error(e); return Response.json({ error: 'server' }, { status: 500, headers: h }) }
+  },
+  async scheduled(ev, env) { console.log(JSON.stringify(await run(env, ev.scheduledTime))) }
+};

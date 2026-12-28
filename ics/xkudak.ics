@@ -1,0 +1,161 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CDP Schedule//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:외국환거래업무(사이버)
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:xkudak-37ldjr@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270101
+DTEND;VALUE=DATE:20270102
+SUMMARY:[예상] 외국환거래업무(사이버) 1기 접수 시작 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 1/1(금) ~ 2027. 2/7(일)\n접수 
+ 마감 예상 2027. 3/11(목) ~ 2027. 4/16(금)\n연수 시작 예상 20
+ 27. 4/1(목) ~ 2027. 5/7(금)\n공고된 날짜가 아닙니다. 주관
+ 처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 1기 접수 시작 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37ldj5@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270311
+DTEND;VALUE=DATE:20270312
+SUMMARY:[예상] 외국환거래업무(사이버) 1기 접수 마감 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 1/1(금) ~ 2027. 2/7(일)\n접수 
+ 마감 예상 2027. 3/11(목) ~ 2027. 4/16(금)\n연수 시작 예상 20
+ 27. 4/1(목) ~ 2027. 5/7(금)\n공고된 날짜가 아닙니다. 주관
+ 처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 1기 접수 마감 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37lefo@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270301
+DTEND;VALUE=DATE:20270302
+SUMMARY:[예상] 외국환거래업무(사이버) 2기 접수 시작 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 3/1(월) ~ 2027. 3/14(일)\n접수
+  마감 예상 2027. 5/11(화) ~ 2027. 5/24(월)\n연수 시작 예상 2
+ 027. 6/1(화) ~ 2027. 6/14(월)\n공고된 날짜가 아닙니다. 주
+ 관처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 2기 접수 시작 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37lef6@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270511
+DTEND;VALUE=DATE:20270512
+SUMMARY:[예상] 외국환거래업무(사이버) 2기 접수 마감 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 3/1(월) ~ 2027. 3/14(일)\n접수
+  마감 예상 2027. 5/11(화) ~ 2027. 5/24(월)\n연수 시작 예상 2
+ 027. 6/1(화) ~ 2027. 6/14(월)\n공고된 날짜가 아닙니다. 주
+ 관처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 2기 접수 마감 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37lf85@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:[예상] 외국환거래업무(사이버) 3기 접수 시작 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 5/1(토) ~ 2027. 5/14(금)\n접수
+  마감 예상 2027. 7/11(일) ~ 2027. 7/24(토)\n연수 시작 예상 2
+ 027. 8/1(일) ~ 2027. 8/14(토)\n공고된 날짜가 아닙니다. 주
+ 관처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 3기 접수 시작 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37lf7n@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270711
+DTEND;VALUE=DATE:20270712
+SUMMARY:[예상] 외국환거래업무(사이버) 3기 접수 마감 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 5/1(토) ~ 2027. 5/14(금)\n접수
+  마감 예상 2027. 7/11(일) ~ 2027. 7/24(토)\n연수 시작 예상 2
+ 027. 8/1(일) ~ 2027. 8/14(토)\n공고된 날짜가 아닙니다. 주
+ 관처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 3기 접수 마감 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37lzgy@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270701
+DTEND;VALUE=DATE:20270702
+SUMMARY:[예상] 외국환거래업무(사이버) 4기 접수 시작 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 7/1(목) ~ 2027. 7/14(수)\n접수
+  마감 예상 2027. 9/10(금) ~ 2027. 9/23(목)\n연수 시작 예상 2
+ 027. 10/1(금) ~ 2027. 10/14(목)\n공고된 날짜가 아닙니다. 주
+ 관처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 4기 접수 시작 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:xkudak-37lzgk@cdp-schedule
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270910
+DTEND;VALUE=DATE:20270911
+SUMMARY:[예상] 외국환거래업무(사이버) 4기 접수 마감 시
+ 기
+DESCRIPTION:접수 시작 예상 2027. 7/1(목) ~ 2027. 7/14(수)\n접수
+  마감 예상 2027. 9/10(금) ~ 2027. 9/23(목)\n연수 시작 예상 2
+ 027. 10/1(금) ~ 2027. 10/14(목)\n공고된 날짜가 아닙니다. 주
+ 관처 공고를 확인하세요.
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[예상] 외국환거래업무(사이버) 4기 접수 마감 
+ 시기
+TRIGGER:PT9H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
