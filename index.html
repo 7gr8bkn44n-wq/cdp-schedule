@@ -45,12 +45,14 @@ const LK=/[?#&]k=/.test(location.href)?norm(location.href):'';
 const read=async raw=>new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8(P.iv)},await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']),u8(P.data)));
 const draw=h=>{document.open();document.write(h);document.close();mfest()};
 const tryCode=async c=>{const raw=await derive(c),h=await read(raw);put('cdp.key',b64(raw));setck(c);await cput(c);draw(h)};
-$('f').onsubmit=async e=>{e.preventDefault();const b=$('go');b.disabled=true;b.textContent='여는 중';$('m').textContent='';try{await tryCode(norm($('c').value))}catch{b.disabled=false;b.textContent='열기';$('m').textContent='링크나 비밀번호가 맞지 않습니다.';$('c').select()}};
+$('f').onsubmit=async e=>{e.preventDefault();const b=$('go');b.disabled=true;b.textContent='여는 중';$('m').textContent='';try{const c=norm($('c').value);if(ios&&!home){await read(await derive(c));setck(c);await cput(c);sk.on=0;location.replace('./?k='+c);return}await tryCode(c)}catch{b.disabled=false;b.textContent='열기';$('m').textContent='링크나 비밀번호가 맞지 않습니다.';$('c').select()}};
 const load=async()=>{try{return P=P||await(await fetch('app.json')).json()}catch{}};
 const start=async()=>{if(!await load())return show('err');const k=get('cdp.key');if(k)try{return draw(await read(u8(k)))}catch{put('cdp.key',null)}for(const c of[LK,ck(),await cget()])if(c)try{return await tryCode(c)}catch{}show('lock')};
 const steps=n=>{$('s26').hidden=!n;$('s18').hidden=!!n};$('alt').onclick=()=>steps($('s26').hidden);
-$('skip').onclick=()=>{put('cdp.web','1');start()};
+// 건너뛰기는 이번 방문에만 기억한다. 링크로 다시 열면 추가 방법을 다시 보여 준다
+const sk={get on(){try{return sessionStorage.getItem('cdp.skip')}catch{return null}},set on(v){try{v?sessionStorage.setItem('cdp.skip','1'):sessionStorage.removeItem('cdp.skip')}catch{}}};put('cdp.web',null);
+$('skip').onclick=()=>{sk.on=1;start()};
 const mfest=()=>{if(!ios&&LK)fetch('manifest.webmanifest').then(r=>r.json()).then(m=>{const a=u=>new URL(u,location.href).href;m.start_url=a('./?k='+LK);m.scope=a('./');m.id=a('./');m.icons.forEach(i=>i.src=a(i.src));const e=document.querySelector('link[rel=manifest]');if(e)e.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}))}).catch(()=>{})};mfest();
 if(LK){setck(LK);cput(LK)}else if(!home)cget().then(c=>c&&setck(c));
-if(ios&&!home&&!get('cdp.web')&&(LK||!get('cdp.key'))){if(!LK){start();return}if(/KAKAOTALK/i.test(ua)){$('kk').hidden=false;$('alt').hidden=true;$('ko').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}else steps(+(ua.match(/Version\/(\d+)/)||[])[1]>=26||!/Version\//.test(ua));show('add')}else start()})();
+if(ios&&!home&&!sk.on&&(LK||!get('cdp.key'))){if(!LK){start();return}if(/KAKAOTALK/i.test(ua)){$('kk').hidden=false;$('alt').hidden=true;$('ko').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)}else steps(+(ua.match(/Version\/(\d+)/)||[])[1]>=26||!/Version\//.test(ua));show('add')}else start()})();
 </script></body></html>
