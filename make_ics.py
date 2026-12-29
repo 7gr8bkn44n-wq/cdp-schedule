@@ -50,6 +50,7 @@ def build():
         if not (D(d['s']) <= D(d['e'])) or (d.get('x') and D(d['x']) < D(d['s'])): sys.exit(f'날짜 순서가 이상합니다: {d}')
         by.setdefault(d['n'], []).append(d)
     stamp = sched['updated'].replace('-', '') + 'T000000Z'
+    old = {f[:-4]: open(f'{here}/ics/{f}', encoding='utf-8', newline='').read() for f in (os.listdir(here + '/ics') if os.path.isdir(here + '/ics') else []) if f.endswith('.ics')}
     shutil.rmtree(here + '/ics', ignore_errors=True); os.makedirs(here + '/ics'); seen = set()
     for n, o in base.items():
         kind = o['k']; HEAD = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CDP Schedule//KO', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + esc(n)]
@@ -73,6 +74,9 @@ def build():
                 if r.get('x'): R += ev(k + 'x', r['x'], f'{t} {kind}', b, ['-P13DT15H'])
                 A += R; save(f'{hid(n)}-{hid(k)}', R)
         save(hid(n), A)
+    # 목록에서 뺀 과정과 회차: 구독한 캘린더가 오류를 내지 않고 일정만 사라지도록 빈 캘린더를 남긴다
+    for f in sorted(set(old) - seen):
+        with open(f'{here}/ics/{f}.ics', 'w', encoding='utf-8', newline='') as h: h.write(re.sub(r'BEGIN:VEVENT\r\n.*END:VEVENT\r\n', '', old[f], flags=re.S))
     print(len(base), '개 과정,', len(seen) - len(base), '개 확정 회차 캘린더를 만들었습니다.')
 
 if __name__ == '__main__': build()

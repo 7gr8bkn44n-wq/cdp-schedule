@@ -71,6 +71,7 @@ def course(n, code, known):
             d = d.get('data', d.get('ds', d)); d = d[0] if isinstance(d, list) and d else d
             if not d or str(d.get('O_SIM_NUM', '')).strip() != str(k) or not (d.get('D_OPN') or '').startswith(str(y)): miss += 1; continue
             miss = 0
+            if day(d['D_OPN'])[5:7] < '03': continue   # 앱에는 3월 이후에 시작하는 기수만 담는다
             a, b = plain(n), plain(d['N_COUR'])
             if not (b.startswith(a) or n.startswith('(부산)')): bad.append(f"과정 이름이 다름: {d['N_COUR']}"); continue
             q = exam_day(d, code, y, k, day(d['D_LECT_END']))
