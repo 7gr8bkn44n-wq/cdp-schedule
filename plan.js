@@ -6,7 +6,7 @@ const month=d=>{const[y,m,a]=d.split('-').map(Number),l=new Date(Date.UTC(y,m-1,
 const dow=d=>new Date(ms(d)).getUTCDay(),md=d=>+d.slice(5,7)+'/'+ +d.slice(8)+'('+'일월화수목금토'[dow(d)]+')';
 const merge=(base,add)=>{const a=base.map(r=>({...r})),L=new Map();for(const d of add){const k=rk(d.r)||d.s,o=L.get(k);if(!o||(o.at||'')<=(d.at||''))L.set(k,d)}
  for(const d of L.values()){let i=a.findIndex(p=>!p.at&&rk(p.r)==rk(d.r));if(i<0){const c=a.map((p,i)=>[p.S?Math.abs((ms(p.S[0])+ms(p.S[1]))/2-ms(d.s))/864e5:1e9,i]).sort((x,y)=>x[0]-y[0])[0];i=c&&c[0]<60?c[1]:-1}
-  const r=d.r||a[i]?.r||'';if(i>=0)a.splice(i,1);a.push({r,s:d.s,e:d.e,x:d.x||'',f:d.f||'',at:d.at||'0'})}return a};
+  const r=d.r||a[i]?.r||'';if(i>=0)a.splice(i,1);a.push({r,s:d.s,e:d.e,x:d.x||'',f:d.f||'',q:d.q||'',at:d.at||'0'})}return a};
 // slot a = 오전 8시 30분(접수 당일), b = 오전 11시 30분(나머지). w: todo 신청 전인 사람, done 신청한 사람, all 모두
 const due=(base,sched,today,slot)=>{const by={},o=[];for(const d of sched.sched||[])(by[d.n]??=[]).push(d);
  for(const n in base){const ex=base[n].k=='시험';for(const r of merge(base[n].r,by[n]||[])){if(r.S||!r.s)continue;const put=(t,w,h,b)=>o.push({n,c:hid(n),k:rk(r.r)||r.s,r:r.r,t,w,h,b});
@@ -17,7 +17,7 @@ const due=(base,sched,today,slot)=>{const by={},o=[];for(const d of sched.sched|
   if(r.at>'1'&&add(r.at,1)==today&&r.e>=today&&![14,7,1].some(x=>add(r.s,-x)==today)&&add(r.e,-1)!=today)put('new','todo','일정이 나왔습니다',when);
   if(!r.x)continue;
   if(ex){if(month(r.x)==today)put('x30','all','시험 한 달 전','시험 '+md(r.x));if(add(r.x,-14)==today)put('x14','all','시험 2주 전','시험 '+md(r.x));if(add(r.x,-1)==today)put('x1','all','내일 시험','')}
-  else{if(add(r.x,-1)==today)put('t1','all','내일 연수 시작','연수 '+md(r.x)+(r.f?`~${md(r.f)}`:''));if(r.f&&today>=r.x&&today<=r.f&&today!=r.x&&(dow(today)==2||dow(today)==4))put('t2','done','연수 진행 중',`${md(r.f)}까지입니다. 남은 강의를 확인하세요.`)}}}
+  else{if(r.q>'1'&&r.q<'9'&&add(r.q,-7)==today)put('q7','all','시험 1주 전',`시험 ${md(r.q)}. 금융연수원 강의실에서 시험 장소를 확인하세요.`);if(add(r.x,-1)==today)put('t1','all','내일 연수 시작','연수 '+md(r.x)+(r.f?`~${md(r.f)}`:''));if(r.f&&today>=r.x&&today<=r.f&&today!=r.x&&(dow(today)==2||dow(today)==4))put('t2','done','연수 진행 중',`${md(r.f)}까지입니다. 남은 강의를 확인하세요.`)}}}
  return o};
 const mine=(items,picks)=>items.filter(i=>{const p=picks.find(p=>p.c==i.c);if(!p)return false;const d=p.done.includes(i.k);return i.w=='all'||(i.w=='done')==d});
 const kst=t=>{const d=new Date(t+324e5);return{today:d.toISOString().slice(0,10),slot:d.getUTCHours()<10?'a':'b'}};
