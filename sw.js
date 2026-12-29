@@ -9,9 +9,11 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
 // 알림: 서버는 깨우기만 하고, 내용은 이 기기에 저장된 관심 과정과 메모로 만든다
 const kv=()=>new Promise((y,n)=>{const r=indexedDB.open('cdp',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
 const get=async k=>{const d=await kv();return new Promise((y,n)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)})};
+// 테스트 표시는 한 번 쓰면 지운다. 남겨 두면 5분 안에 온 진짜 알림까지 테스트 문구로 바뀐다
+const take=async k=>{const d=await kv();return new Promise((y,n)=>{const s=d.transaction('kv','readwrite').objectStore('kv'),r=s.get(k);r.onsuccess=()=>{if(r.result)s.delete(k);y(r.result)};r.onerror=()=>n(r.error)})};
 const note=(t,b,tag)=>self.registration.showNotification(t,{body:b,tag,icon:'icon-192.png',badge:'badge-96.png',lang:'ko'});
 self.addEventListener('push',e=>e.waitUntil((async()=>{try{
- const T=await get('test'),pre=T?.next&&Date.now()-T.t<300000;if(!pre&&Date.now()-(T||0)<300000)return note('알림이 잘 옵니다','이렇게 접수일과 시험일을 알려드립니다.','test');
+ const T=await take('test'),pre=T?.next&&Date.now()-T.t<300000;if(!pre&&Date.now()-(T||0)<300000)return note('알림이 잘 옵니다','이렇게 접수일과 시험일을 알려드립니다.','test');
  const j=f=>fetch(f+'?'+Date.now(),{cache:'no-store'}).then(r=>r.json()),[base,sched]=await Promise.all([j('base.json'),j('sched.json')]),picks=await get('picks')||[],memo=await get('memo')||{};
  let{today,slot}=CDP.kst(Date.now()),L=[];
  if(pre){const n=CDP.next(base,sched,picks,Date.now());if(!n)return note('예정된 알림이 없습니다','날짜가 확정된 관심 과정이 생기면 알려드립니다.','test');({today,slot,L}=n)}
