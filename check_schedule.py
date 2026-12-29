@@ -8,7 +8,7 @@
 연수일정 달력에는 다음 해 과정이 거의 나오지 않으므로 과정 번호(kbi_codes.json)로 한 과정씩 확인한다.
 끝날 때 '확인할 과정'과 '읽은 과정' 수를 비교해 못 읽은 것을 이름으로 알리고, 하나라도 못 읽으면 종료 코드 2를 돌려준다.
 """
-import json, os, re, sys, time, urllib.parse, urllib.request
+import html, json, os, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from make_ics import merge, rk
@@ -22,16 +22,20 @@ QUAL = {'신용분석사': '신용분석사', '여신심사역': '여신심사�
         '신용위험분석사(CRA)': 'CRA(신용위험분석사)', '외환전문역Ⅰ종': '외환전문역(1종)', '외환전문역Ⅱ종': '외환전문역(2종)'}
 KOFIA = {'FCF008': '펀드투자권유자문인력', 'FCD006': '파생상품투자권유자문인력', 'FWM006': '투자자산운용사', 'FWD003': 'FRM(한국금융투자협회)'}
 
+# 원격연수 집합평가(시험장 시험) 날짜 [본평가, 추가평가]. 근거: 금융연수원 공지 '2027년도 원격연수 집합평가 관련 안내'(2026-12-04)
+# 연수 종료일은 추가평가일이고 본평가는 그 1주 전이다. 새해 공지가 나오면 여기에 더한다
+EXAM_DAYS = [('2027-05-09', '2027-05-16'), ('2027-06-06', '2027-06-13'), ('2027-08-01', '2027-08-08'), ('2027-09-05', '2027-09-12'), ('2027-10-17', '2027-10-24')]
+
 
 def post(url, **d):
-    """세 번까지 다시 시도한다. 연결이 안 되면 예외를 낸다."""
-    for i in range(3):
+    """네 번까지 다시 시도한다. 연결이 안 되면 예외를 낸다."""
+    for i in range(4):
         try:
             r = urllib.request.Request(url, urllib.parse.urlencode(d).encode(), {'User-Agent': 'Mozilla/5.0', 'X-Requested-With': 'XMLHttpRequest'})
             return urllib.request.urlopen(r, timeout=20).read().decode('utf-8', 'replace')
         except Exception:
-            if i == 2: raise
-            time.sleep(2 * i + 1)
+            if i == 3: raise
+            time.sleep(3 * i + 1)
 
 
 def day(s):
@@ -40,6 +44,17 @@ def day(s):
 
 
 def plain(s): return re.sub(r'\((통신|사이버|사)\)|[^0-9A-Za-z가-힣]', '', s)
+
+
+TMPL = {}
+def exam_day(d, code, y, k, end):
+    """수료기준 표로 시험 방식을 읽는다. 시험장 시험은 본평가일, 온라인 시험은 'on', 시험장 시험인데 날짜가 공지에 없으면 '?'"""
+    t = d.get('TMPL_ID')
+    if code[0] == '1' or not t: return ''
+    if t not in TMPL:
+        TMPL[t] = html.unescape(post('https://www.kbi.or.kr/jsp/platformWeb/cmplStdTmplPreviewForCourseDetail.jsp', p_tmplId=t, p_opnYy=y, p_courCd=code[1:], p_simNum=k, p_tmplPosition='classroomMng'))
+    if '집합평가' in TMPL[t]: return next((a for a, b in EXAM_DAYS if b == end), '?')
+    return 'on' if '최종평가(온라인)' in re.sub(r'<[^>]+>|\s', '', TMPL[t]) else ''
 
 
 def course(n, code, known):
@@ -58,7 +73,9 @@ def course(n, code, known):
             miss = 0
             a, b = plain(n), plain(d['N_COUR'])
             if not (b.startswith(a) or n.startswith('(부산)')): bad.append(f"과정 이름이 다름: {d['N_COUR']}"); continue
-            out.append({'n': n, 'r': f'{k}기', 's': day(d['D_TKLC_STR']), 'e': day(d['D_TKLC_END']), 'x': day(d['D_OPN']), 'f': day(d['D_LECT_END']), 'src': '한국금융연수원'})
+            q = exam_day(d, code, y, k, day(d['D_LECT_END']))
+            if q == '?': bad.append(f"{k}기 시험장 시험 날짜가 공지 목록(EXAM_DAYS)에 없음, 연수 종료일 {day(d['D_LECT_END'])}"); q = ''
+            out.append({'q': q, 'n': n, 'r': f'{k}기', 's': day(d['D_TKLC_STR']), 'e': day(d['D_TKLC_END']), 'x': day(d['D_OPN']), 'f': day(d['D_LECT_END']), 'src': '한국금융연수원'})
     return out, bad
 
 
@@ -93,8 +110,9 @@ def main():
     def exam(names, f):
         try: return f(), {}
         except Exception as e: return [], {n: repr(e)[:80] for n in names}
-    with ThreadPoolExecutor(8) as t:   # 과정마다 2~5번 읽는다. 전체 2~4분
-        tests = [t.submit(exam, QUAL.values(), quals)] + [t.submit(exam, [KOFIA[c]], lambda c=c: kofia(c)) for c in KOFIA]
+    # 금융투자협회는 한꺼번에 물으면 연결을 끊을 때가 있어 하나씩 읽는다
+    with ThreadPoolExecutor(8) as t, ThreadPoolExecutor(1) as one_by_one:   # 과정마다 2~5번 읽는다. 전체 2~4분
+        tests = [t.submit(exam, QUAL.values(), quals)] + [one_by_one.submit(exam, [KOFIA[c]], lambda c=c: kofia(c)) for c in KOFIA]
         for n, L, bad, err in t.map(one, codes):
             found += L; odd += [f'{n}: {b}' for b in bad]
             if err: unread[n] = err
@@ -114,7 +132,7 @@ def main():
         lost = [r['r'] for r in cur[n] if r['x'] >= TODAY and (n, rk(r['r'])) not in seen]
         if lost and n not in unread: unread[n] = '앱에 있는 회차가 공식 페이지에서 안 보임: ' + ', '.join(lost)
 
-    new, changed = [], []
+    new, changed, fill = [], [], []; has = {(d['n'], rk(d['r'])): d for d in sj['sched']}
     for d in found:
         old = next((r for r in cur[d['n']] if rk(r['r']) == rk(d['r'])), None)
         if not (d['s'] and d['e'] and d['x'] and d['s'] <= d['e'] <= d['x'] and (not d['f'] or d['x'] <= d['f'])):
@@ -123,19 +141,22 @@ def main():
             if d['e'] >= TODAY: new.append(d)
         elif [old['s'], old['e'], old['x']] != [d['s'], d['e'], d['x']]:
             if d['x'] >= TODAY: changed.append((old, d))
-        elif d['f'] and d['f'] != old.get('f') and d['f'] >= TODAY: changed.append((old, d))
+        elif d['x'] >= TODAY and ((d['f'] and d['f'] != old.get('f')) or (d.get('q') and d['q'] != has.get((d['n'], rk(d['r'])), {}).get('q'))):
+            was = has.get((d['n'], rk(d['r'])), {})   # 비어 있던 종료일·시험일을 채우는 것과 이미 있던 날짜가 바뀐 것을 나눈다
+            (changed if (old.get('f') and d['f'] != old['f']) or (was.get('q') and was['q'] != d.get('q')) else fill).append((old, d))
 
-    line = lambda d: f"{d['n']} {d['r']} 접수 {d['s']}~{d['e']}, 시작 {d['x']}" + (f"~{d['f']}" if d.get('f') else '')
+    line = lambda d: f"{d['n']} {d['r']} 접수 {d['s']}~{d['e']}, 시작 {d['x']}" + (f"~{d['f']}" if d.get('f') else '') + (f", 시험 {'온라인' if d['q'] == 'on' else d['q']}" if d.get('q') else '')
     print(f'확인할 과정 {len(targets)}개, 읽은 과정 {len(targets) - len(unread)}개, 공식 일정 {len(found)}개')
     none = [n for n in codes if n not in unread and not any(d['n'] == n for d in found)]
     print(f'{YEARS} 일정이 아직 없는 연수 {len(none)}개: ' + ', '.join(none))
     for t, L in (('못 읽은 과정', [f'{n}: {e}' for n, e in unread.items()]), ('사람이 볼 것', odd), ('참고', note), ('새 일정', map(line, new)),
-                 ('바뀐 일정', [f'{line(a | {"n": d["n"]})} → {line(d)}' for a, d in changed])):
+                 ('바뀐 일정', [f'{line(a | {"n": d["n"]})} → {line(d)}' for a, d in changed]),
+                 ('종료일·시험일을 채운 일정', [line(d) for _, d in fill])):
         L = list(L); print(f'{t} {len(L)}개'); [print('  -', x) for x in L]
     rest = [n for n in base if n not in targets]
     print(f'이 도구로 확인하지 않는 과정 {len(rest)}개: ' + ', '.join(rest))
     if '--write' in sys.argv:
-        add = new[:]
+        add = new + [d for _, d in fill]
         if len(changed) <= MAX_CHANGED: add += [d for _, d in changed]
         else: print(f'바뀐 일정이 {MAX_CHANGED}개를 넘어 바뀐 것은 쓰지 않았습니다. 새 일정만 넣습니다.')
         before = len(sj['sched'])
@@ -143,7 +164,8 @@ def main():
             i = next((i for i, o in enumerate(sj['sched']) if o['n'] == d['n'] and rk(o['r']) == rk(d['r'])), None)
             was = sj['sched'][i] if i is not None else next((r for r in cur[d['n']] if rk(r['r']) == rk(d['r'])), None)
             same = was and all(was.get(k, '') == d[k] for k in 'sex')   # 종료일만 채울 때는 '새 일정' 알림이 가지 않게 at을 그대로 둔다
-            d = {k: d[k] for k in 'nrsexf' if d[k]} | {'at': was.get('at', '') if same else TODAY, 'src': d['src']}
+            d = {k: d[k] for k in 'nrsexfq' if d.get(k)} | {'at': was.get('at', '') if same else TODAY, 'src': d['src']}
+            if i is not None and not d.get('q') and sj['sched'][i].get('q') and same: d['q'] = sj['sched'][i]['q']
             if i is None: sj['sched'].append(d)
             else: sj['sched'][i] = d
         assert len(sj['sched']) >= before
