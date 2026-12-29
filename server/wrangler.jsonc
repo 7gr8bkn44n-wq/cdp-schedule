@@ -7,7 +7,8 @@
   "preview_urls": false,
   "vars": {
     "APP": "https://7gr8bkn44n-wq.github.io",
-    "DATA": "https://raw.githubusercontent.com/7gr8bkn44n-wq/cdp-schedule/main/"
+    "DATA": "https://raw.githubusercontent.com/7gr8bkn44n-wq/cdp-schedule/main/",
+    "DATA2": "https://7gr8bkn44n-wq.github.io/cdp-schedule/"
   },
   "d1_databases": [{ "binding": "DB" }],
   // 한국 시간 오전 8시 30분~59분, 11시 30분~59분. 한 번에 45명까지 보내므로 1분마다 이어서 보낸다
