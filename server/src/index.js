@@ -52,7 +52,9 @@ const drop = (env, id) => env.DB.batch([env.DB.prepare('DELETE FROM sub WHERE id
 const idOf = async ep => b64u(await S.digest('SHA-256', te.encode(ep)));
 
 const run = async (env, now) => {
-  const { today, slot } = CDP.kst(now), j = f => fetch(env.DATA + f + '?' + now).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json() });
+  const { today, slot } = CDP.kst(now), get = (u, f) => fetch(u + f + '?' + now).then(r => { if (!r.ok) throw Error(f + ' ' + r.status); return r.json() });
+  // 저장소 주소가 막히거나 응답하지 않으면 앱 주소에 있는 같은 파일을 읽는다
+  const j = f => get(env.DATA, f).catch(e => { console.warn(String(e)); return get(env.DATA2, f) });
   const [base, sched] = await Promise.all([j('base.json'), j('sched.json')]), items = CDP.due(base, sched, today, slot);
   if (!items.length) return { today, slot, items: 0 };
   await init(env);
