@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""한국금융연수원(과정별 페이지, 자격시험)과 금융투자협회(시험)의 공식 일정을 읽어 base.json·sched.json과 비교한다.
+"""한국금융연수원(과정별 페이지, 자격시험), 금융투자협회(시험), YBM(코딩 시험)의 공식 일정을 읽어 base.json·sched.json과 비교한다.
 
   python3 check_schedule.py            비교만 한다
   python3 check_schedule.py --write    새로 나왔거나 바뀐 일정을 sched.json에 넣는다
@@ -22,6 +22,8 @@ QUAL = {'신용분석사': '신용분석사', '여신심사역': '여신심사�
         '신용위험분석사(CRA)': 'CRA(신용위험분석사)', '외환전문역Ⅰ종': '외환전문역(1종)', '외환전문역Ⅱ종': '외환전문역(2종)',
         '영업점 컴플라이언스 오피서(은행)': '영업점 컴플라이언스 오피서(CBCO)', '자금세탁방지 업무능력 검정시험': '자금세탁방지 업무능력 검정시험(TPAC)'}
 KOFIA = {'FCF008': '펀드투자권유자문인력', 'FCD006': '파생상품투자권유자문인력', 'FWM006': '투자자산운용사', 'FWD003': 'FRM(한국금융투자협회)'}
+YBM = {'https://www.ybmit.com/cos/cos_test.jsp': ('Coding Specialist (1급)', 'Coding Specialist (2급)'),
+       'https://www.ybmit.com/m_about/cospro.jsp': ('Coding Specialist PRO (1급)', 'Coding Specialist PRO (2급)')}
 
 # 원격연수 집합평가(시험장 시험) 날짜 [본평가, 추가평가]. 근거: 금융연수원 공지 '2027년도 원격연수 집합평가 관련 안내'(2026-12-04)
 # 연수 종료일은 추가평가일이고 본평가는 그 1주 전이다. 새해 공지가 나오면 여기에 더한다
@@ -101,6 +103,16 @@ def kofia(code):
             for d in L if d['licenseCd'] == code and d['examinationDt'][:4] >= '2027']
 
 
+def ybm(url):
+    """1급과 2급은 회차와 날짜가 같다. 표의 접수 기간에는 연도가 있고 시험일에는 없을 때가 있어, 접수 마감일 바로 뒤의 날짜로 본다."""
+    t = html.unescape(re.sub(r'(?s)<!--.*?-->|<(script|style).*?</\1>|<[^>]+>', ' ', post(url)))
+    out = []
+    for k, m, d, *v in re.findall(r'(\d+)\s*회\s+(?:\d{4}\.)?(\d\d)\.(\d\d)\s*\(.\)\s*\d\d:\d\d\s+(?:1 ~ \d급\s+)?(\d{4})\.(\d\d)\.(\d\d)\s*\(.\)\s*~\s*(\d{4})\.(\d\d)\.(\d\d)', t):
+        s, e = '-'.join(v[:3]), '-'.join(v[3:]); x = min(f'{y}-{m}-{d}' for y in (int(v[3]), int(v[3]) + 1) if f'{y}-{m}-{d}' >= e)
+        if x[:4] >= '2027': out += [{'n': n, 'r': f'{k}회', 's': s, 'e': e, 'x': x, 'f': '', 'src': 'YBM'} for n in YBM[url]]
+    return out
+
+
 def main():
     base, sj, codes = load('base.json'), load('sched.json'), load('kbi_codes.json')
     cur = {n: [r for r in merge(o['r'], [d for d in sj['sched'] if d['n'] == n]) if r.get('s')] for n, o in base.items()}
@@ -114,7 +126,7 @@ def main():
         except Exception as e: return [], {n: repr(e)[:80] for n in names}
     # 금융투자협회는 한꺼번에 물으면 연결을 끊을 때가 있어 하나씩 읽는다
     with ThreadPoolExecutor(8) as t, ThreadPoolExecutor(1) as one_by_one:   # 과정마다 2~5번 읽는다. 전체 2~4분
-        tests = [t.submit(exam, QUAL.values(), quals)] + [one_by_one.submit(exam, [KOFIA[c]], lambda c=c: kofia(c)) for c in KOFIA]
+        tests = [t.submit(exam, QUAL.values(), quals)] + [one_by_one.submit(exam, [KOFIA[c]], lambda c=c: kofia(c)) for c in KOFIA] + [t.submit(exam, YBM[u], lambda u=u: ybm(u)) for u in YBM]
         for n, L, bad, err in t.map(one, codes):
             found += L; odd += [f'{n}: {b}' for b in bad]
             if err: unread[n] = err
@@ -129,7 +141,7 @@ def main():
     odd += [f'{n} {r}: 같은 회차가 두 번 나옴' for n, r in twice]; found = [d for d in found if (d['n'], rk(d['r'])) not in twice]
 
     # 앱에 확정으로 있는 회차가 공식 페이지에서 안 보이면 그 과정은 제대로 읽은 것이 아니다
-    targets = [*codes, *QUAL.values(), *KOFIA.values()]; seen = {(d['n'], rk(d['r'])) for d in found}
+    targets = [*codes, *QUAL.values(), *KOFIA.values(), *(n for v in YBM.values() for n in v)]; seen = {(d['n'], rk(d['r'])) for d in found}
     for n in targets:
         lost = [r['r'] for r in cur[n] if r['x'] >= TODAY and (n, rk(r['r'])) not in seen]
         if lost and n not in unread: unread[n] = '앱에 있는 회차가 공식 페이지에서 안 보임: ' + ', '.join(lost)
