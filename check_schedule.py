@@ -60,6 +60,14 @@ def exam_day(d, code, y, k, end):
     return 'on' if '최종평가(온라인)' in re.sub(r'<[^>]+>|\s', '', TMPL[t]) else ''
 
 
+# 연수 종류: 집합, 통신, 사이버, 라(비대면 실시간), 듀(대면과 온라인 중 선택). 앱은 과정 코드 첫 글자로 종류를 알기 때문에 그것과 다를 때만 h로 적는다
+KIND = {'1': '집', '2': '통', '3': '사'}
+KNAME = {'집': '집합연수', '통': '통신연수', '사': '인터넷연수', '라': '실시간 온라인연수', '듀': '대면·온라인연수', '?': '종류 모름'}
+def kind(d, code):
+    h = '라' if str(d.get('Y_STREAMING')) == '1' else '듀' if str(d.get('Y_DUAL')) == '1' else {'집합': '집', '통신': '통', '사이버': '사', 'Live': '라'}.get((d.get('N_SHRT_NM') or '').strip(), '?')
+    return '' if h == KIND.get(code[0]) else h
+
+
 def course(n, code, known):
     """한 과정의 모든 기수. 없는 기수는 JSON이 아닌 안내 화면이 온다."""
     out, bad = [], []
@@ -79,7 +87,9 @@ def course(n, code, known):
             if not (b.startswith(a) or n.startswith('(부산)')): bad.append(f"과정 이름이 다름: {d['N_COUR']}"); continue
             q = exam_day(d, code, y, k, day(d['D_LECT_END']))
             if q == '?': bad.append(f"{k}기 시험장 시험 날짜가 공지 목록(EXAM_DAYS)에 없음, 연수 종료일 {day(d['D_LECT_END'])}"); q = ''
-            out.append({'q': q, 'n': n, 'r': f'{k}기', 's': day(d['D_TKLC_STR']), 'e': day(d['D_TKLC_END']), 'x': day(d['D_OPN']), 'f': day(d['D_LECT_END']), 'src': '한국금융연수원'})
+            h = kind(d, code)
+            if h == '?': bad.append(f"{k}기 연수 종류를 알 수 없음: {d.get('N_SHRT_NM')}. 앱에는 '연수 방식 미확인'으로 나옴")
+            out.append({'q': q, 'h': h, 'n': n, 'r': f'{k}기', 's': day(d['D_TKLC_STR']), 'e': day(d['D_TKLC_END']), 'x': day(d['D_OPN']), 'f': day(d['D_LECT_END']), 'src': '한국금융연수원'})
     return out, bad
 
 
@@ -155,17 +165,17 @@ def main():
             if d['e'] >= TODAY: new.append(d)
         elif [old['s'], old['e'], old['x']] != [d['s'], d['e'], d['x']]:
             if d['x'] >= TODAY: changed.append((old, d))
-        elif d['x'] >= TODAY and ((d['f'] and d['f'] != old.get('f')) or (d.get('q') and d['q'] != has.get((d['n'], rk(d['r'])), {}).get('q'))):
+        elif d['x'] >= TODAY and ((d['f'] and d['f'] != old.get('f')) or (d.get('q') and d['q'] != has.get((d['n'], rk(d['r'])), {}).get('q')) or d.get('h', '') != has.get((d['n'], rk(d['r'])), {}).get('h', '')):
             was = has.get((d['n'], rk(d['r'])), {})   # 비어 있던 종료일·시험일을 채우는 것과 이미 있던 날짜가 바뀐 것을 나눈다
             (changed if (old.get('f') and d['f'] != old['f']) or (was.get('q') and was['q'] != d.get('q')) else fill).append((old, d))
 
-    line = lambda d: f"{d['n']} {d['r']} 접수 {d['s']}~{d['e']}, 시작 {d['x']}" + (f"~{d['f']}" if d.get('f') else '') + (f", 시험 {'온라인' if d['q'] == 'on' else d['q']}" if d.get('q') else '')
+    line = lambda d: f"{d['n']} {d['r']} 접수 {d['s']}~{d['e']}, 시작 {d['x']}" + (f"~{d['f']}" if d.get('f') else '') + (f", 시험 {'온라인' if d['q'] == 'on' else d['q']}" if d.get('q') else '') + (f", {KNAME[d['h']]}" if d.get('h') else '')
     print(f'확인할 과정 {len(targets)}개, 읽은 과정 {len(targets) - len(unread)}개, 공식 일정 {len(found)}개')
     none = [n for n in codes if n not in unread and not any(d['n'] == n for d in found)]
     print(f'{YEARS} 일정이 아직 없는 연수 {len(none)}개: ' + ', '.join(none))
     for t, L in (('못 읽은 과정', [f'{n}: {e}' for n, e in unread.items()]), ('사람이 볼 것', odd), ('참고', note), ('새 일정', map(line, new)),
                  ('바뀐 일정', [f'{line(a | {"n": d["n"]})} → {line(d)}' for a, d in changed]),
-                 ('종료일·시험일을 채운 일정', [line(d) for _, d in fill])):
+                 ('종료일·시험일·연수 종류를 채운 일정', [line(d) for _, d in fill])):
         L = list(L); print(f'{t} {len(L)}개'); [print('  -', x) for x in L]
     rest = [n for n in base if n not in targets]
     print(f'이 도구로 확인하지 않는 과정 {len(rest)}개: ' + ', '.join(rest))
@@ -178,7 +188,7 @@ def main():
             i = next((i for i, o in enumerate(sj['sched']) if o['n'] == d['n'] and rk(o['r']) == rk(d['r'])), None)
             was = sj['sched'][i] if i is not None else next((r for r in cur[d['n']] if rk(r['r']) == rk(d['r'])), None)
             same = was and all(was.get(k, '') == d[k] for k in 'sex')   # 종료일만 채울 때는 '새 일정' 알림이 가지 않게 at을 그대로 둔다
-            d = {k: d[k] for k in 'nrsexfq' if d.get(k)} | {'at': was.get('at', '') if same else TODAY, 'src': d['src']}
+            d = {k: d[k] for k in 'nrsexfqh' if d.get(k)} | {'at': was.get('at', '') if same else TODAY, 'src': d['src']}
             if i is not None and not d.get('q') and sj['sched'][i].get('q') and same: d['q'] = sj['sched'][i]['q']
             if i is None: sj['sched'].append(d)
             else: sj['sched'][i] = d
