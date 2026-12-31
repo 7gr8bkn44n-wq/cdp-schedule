@@ -7,7 +7,7 @@ const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,
 const un = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length } return o };
 const HOST = /^(web\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
-const BATCH = 45, AGAIN = 2, GAP = 290000; // 답이 없으면 5분 간격으로 두 번까지 다시 보낸다
+const BATCH = 45, AGAIN = 1, GAP = 290000; // 접수 시작일 알림(slot a)만, 답이 없으면 5분 뒤 한 번 더 보낸다. 나머지는 한 번만 보낸다
 
 let ready;
 const init = env => ready ??= env.DB.batch([
@@ -75,7 +75,7 @@ const run = async (env, now) => {
   if (ok.length) await env.DB.prepare('UPDATE sub SET sent=?1 WHERE id IN (SELECT value FROM json_each(?2))').bind(today + slot, JSON.stringify(ok)).run();
   // 도착 확인을 할 줄 아는 휴대폰(ack 줄이 있는 휴대폰)만 기다렸다가 다시 보낸다
   if (out.length) await env.DB.prepare('UPDATE ack SET due=?1, n=0, at=?2 WHERE id IN (SELECT value FROM json_each(?3))').bind(today + slot, now, JSON.stringify(out)).run();
-  const late = BATCH > results.length ? (await env.DB.prepare('SELECT s.id, s.ep, s.body FROM ack a JOIN sub s ON s.id=a.id WHERE a.due=?1 AND a.got<>?1 AND a.n<?2 AND a.at<=?3 LIMIT ?4').bind(today + slot, AGAIN, now - GAP, BATCH - results.length).all()).results : [];
+  const late = slot == 'a' && BATCH > results.length ? (await env.DB.prepare('SELECT s.id, s.ep, s.body FROM ack a JOIN sub s ON s.id=a.id WHERE a.due=?1 AND a.got<>?1 AND a.n<?2 AND a.at<=?3 LIMIT ?4').bind(today + slot, AGAIN, now - GAP, BATCH - results.length).all()).results : [];
   if (late.length) await env.DB.prepare('UPDATE ack SET n=n+1, at=?1 WHERE id IN (SELECT value FROM json_each(?2))').bind(now, JSON.stringify(late.map(s => s.id))).run();
   await Promise.all(late.map(async s => { const st = await push(env, s, memo).catch(() => 0); again[st] = (again[st] || 0) + 1; if (st == 404 || st == 410) await drop(env, s.id) }));
   return { today, slot, items: items.length, picked: results.length, status: count, again };
