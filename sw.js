@@ -2,7 +2,7 @@
 importScripts('plan.js');
 const C='cdp-5',F=['./','app.json','plan.js','manifest.webmanifest','icon-192.png','icon-180.png','badge-96.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C&&x!='cdp-key').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C&&x!='cdp-key').map(x=>caches.delete(x)))).then(()=>self.clients.claim()).then(()=>{ack().catch(()=>{})})));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.pathname.includes('/ics/')||u.pathname.endsWith('sched.json'))return;
  if(u.origin==location.origin)e.respondWith((async()=>{const c=await caches.open(C);try{const r=await fetch(e.request,{cache:'no-cache',signal:AbortSignal.timeout?.(6000)});if(r.ok)c.put(u.pathname,r.clone());return r}catch{return await c.match(u.pathname)||Response.error()}})());
  else if(u.host.endsWith('.workers.dev')&&u.pathname=='/key')e.waitUntil(put('srv',u.origin).then(()=>ack()).catch(()=>{}));
@@ -14,7 +14,7 @@ const get=async k=>{const d=await kv();return new Promise((y,n)=>{const r=d.tran
 const take=async k=>{const d=await kv();return new Promise((y,n)=>{const s=d.transaction('kv','readwrite').objectStore('kv'),r=s.get(k);r.onsuccess=()=>{if(r.result)s.delete(k);y(r.result)};r.onerror=()=>n(r.error)})};
 const put=async(k,v)=>{const d=await kv();return new Promise((y,n)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=y;t.onerror=n})};
 // 서버에 답한다. got: 예약 알림을 띄웠음. 답이 없으면 서버가 5분 뒤 다시 보낸다
-const ack=async got=>{const srv=await get('srv'),s=srv&&await self.registration.pushManager.getSubscription();if(s)await fetch(srv+'/ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:s.endpoint,...got&&{got:1}}),signal:AbortSignal.timeout?.(8000)})};
+const ack=async got=>{const srv=await get('srv'),s=srv&&await self.registration.pushManager.getSubscription();if(s)await fetch(srv+'/ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:s.endpoint,keys:s.toJSON().keys,...got&&{got:1}}),signal:AbortSignal.timeout?.(8000)})};
 // 앱이 닫혀 있을 때 저장소나 인터넷이 멈춰도 알림은 반드시 띄운다. 7초 안에 내용을 못 만들면 기본 문구로 알린다
 const wait=ms=>new Promise(y=>setTimeout(y,ms));
 // 다시 보낸 알림이 겹치면 같은 알림(tag) 중 가장 나중 것만 남긴다. 아이폰은 tag가 같아도 스스로 합치지 않는다
@@ -33,7 +33,10 @@ const make=async()=>{
  if(L.length==1){const i=L[0];return[`${i.n} ${i.r}`.trim()+' '+i.h,i.b+tail,today+slot,dat(L),pre]}
  if(L.length)return[`확인할 일정 ${L.length}건`,L.map(i=>`${i.n} ${i.r}`.trim()+': '+i.h+(i.t=='x1'?' ('+i.b+')':'')).join('\n')+tail,today+slot,dat(L),pre]
  return null};
-self.addEventListener('push',e=>e.waitUntil(Promise.race([make().catch(()=>null),wait(7000)]).then(r=>note(...(r||['CDP 일정을 확인하세요','관심 과정에 확인할 일정이 있습니다.','cdp',{c:[],k:[]}])).then(()=>r?.[4]||ack(1).catch(()=>{})))));
+// 전체 알림(신호가 'n'): 문구를 서버에서 가져온다. 못 가져오면 기본 문구로 알린다
+const news=async()=>{const s=await self.registration.pushManager.getSubscription(),r=await fetch(await get('srv')+'/notice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:s.endpoint})}),d=await r.json();if(!d.t)throw 0;return[d.t,d.b,'news'+d.no,{c:[],k:[],tab:d.tab},1]};
+const NEWS=['CDP 일정 알리미 소식','앱에서 새로운 내용을 확인하세요.','news',{c:[],k:[]},1];
+self.addEventListener('push',e=>{const n=e.data?.text()=='n';e.waitUntil(Promise.race([(n?news():make()).catch(()=>null),wait(7000)]).then(r=>n&&!r?NEWS:r).then(r=>note(...(r||['CDP 일정을 확인하세요','관심 과정에 확인할 일정이 있습니다.','cdp',{c:[],k:[]}])).then(()=>r?.[4]||ack(1).catch(()=>{}))))});
 // 알림을 누르면 앱의 '내 관심'에서 그 과정을 보여 준다. 주소, 메시지, 저장소 세 길로 넘겨 하나가 막혀도 열린다
 const save=v=>put('open',v);
 self.addEventListener('notificationclick',e=>{const d=e.notification.data,go=d?.c&&{...d,t:Date.now()},u='./'+(go?'#go='+encodeURIComponent(JSON.stringify(go)):'');e.notification.close();
