@@ -12,8 +12,9 @@ DTSTART;VALUE=DATE:20270322
 DTEND;VALUE=DATE:20270323
 SUMMARY:기업금융 에센스 시리즈 - 기업부실예측과 분… 1
  기 접수 시작
-DESCRIPTION:접수 2027. 3/22(월) ~ 2027. 6/15(화)\n연수 시작 2027.
-  6/22(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 22일 (월) ~ 27년 6월 15일 (화)\n연
+ 수 시작 27년 6월 22일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -35,8 +36,9 @@ DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:기업금융 에센스 시리즈 - 기업부실예측과 분… 1
  기 접수 마감
-DESCRIPTION:접수 2027. 3/22(월) ~ 2027. 6/15(화)\n연수 시작 2027.
-  6/22(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 22일 (월) ~ 27년 6월 15일 (화)\n연
+ 수 시작 27년 6월 22일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -52,8 +54,9 @@ DTSTART;VALUE=DATE:20270622
 DTEND;VALUE=DATE:20270623
 SUMMARY:기업금융 에센스 시리즈 - 기업부실예측과 분… 1
  기 연수 시작
-DESCRIPTION:접수 2027. 3/22(월) ~ 2027. 6/15(화)\n연수 시작 2027.
-  6/22(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 22일 (월) ~ 27년 6월 15일 (화)\n연
+ 수 시작 27년 6월 22일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

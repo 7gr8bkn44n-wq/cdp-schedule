@@ -12,8 +12,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270211
 SUMMARY:사례로 배우는 여신법률(계약) 1기 접수 시작
-DESCRIPTION:접수 2027. 2/10(수) ~ 2027. 4/19(월)\n연수 시작 2027.
-  5/10(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 10일 (수) ~ 27년 4월 19일 (월)\n연
+ 수 시작 27년 5월 10일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -32,8 +33,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270419
 DTEND;VALUE=DATE:20270420
 SUMMARY:사례로 배우는 여신법률(계약) 1기 접수 마감
-DESCRIPTION:접수 2027. 2/10(수) ~ 2027. 4/19(월)\n연수 시작 2027.
-  5/10(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 10일 (수) ~ 27년 4월 19일 (월)\n연
+ 수 시작 27년 5월 10일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -47,8 +49,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270510
 DTEND;VALUE=DATE:20270511
 SUMMARY:사례로 배우는 여신법률(계약) 1기 연수 시작
-DESCRIPTION:접수 2027. 2/10(수) ~ 2027. 4/19(월)\n연수 시작 2027.
-  5/10(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 10일 (수) ~ 27년 4월 19일 (월)\n연
+ 수 시작 27년 5월 10일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,8 +65,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270628
 DTEND;VALUE=DATE:20270629
 SUMMARY:사례로 배우는 여신법률(계약) 2기 접수 시작
-DESCRIPTION:접수 2027. 6/28(월) ~ 2027. 9/7(화)\n연수 시작 2027. 
- 9/28(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 28일 (월) ~ 27년 9월 7일 (화)\n연수
+  시작 27년 9월 28일 (화)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -82,8 +86,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270907
 DTEND;VALUE=DATE:20270908
 SUMMARY:사례로 배우는 여신법률(계약) 2기 접수 마감
-DESCRIPTION:접수 2027. 6/28(월) ~ 2027. 9/7(화)\n연수 시작 2027. 
- 9/28(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 28일 (월) ~ 27년 9월 7일 (화)\n연수
+  시작 27년 9월 28일 (화)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -97,8 +102,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270928
 DTEND;VALUE=DATE:20270929
 SUMMARY:사례로 배우는 여신법률(계약) 2기 연수 시작
-DESCRIPTION:접수 2027. 6/28(월) ~ 2027. 9/7(화)\n연수 시작 2027. 
- 9/28(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 28일 (월) ~ 27년 9월 7일 (화)\n연수
+  시작 27년 9월 28일 (화)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

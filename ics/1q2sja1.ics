@@ -12,8 +12,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:사례로 배우는 여신법률(여신관리) 1기 접수 시작
-DESCRIPTION:접수 2027. 2/11(목) ~ 2027. 4/20(화)\n연수 시작 2027.
-  5/11(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 11일 (목) ~ 27년 4월 20일 (화)\n연
+ 수 시작 27년 5월 11일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -34,8 +35,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:사례로 배우는 여신법률(여신관리) 1기 접수 마감
-DESCRIPTION:접수 2027. 2/11(목) ~ 2027. 4/20(화)\n연수 시작 2027.
-  5/11(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 11일 (목) ~ 27년 4월 20일 (화)\n연
+ 수 시작 27년 5월 11일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -50,8 +52,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270512
 SUMMARY:사례로 배우는 여신법률(여신관리) 1기 연수 시작
-DESCRIPTION:접수 2027. 2/11(목) ~ 2027. 4/20(화)\n연수 시작 2027.
-  5/11(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 11일 (목) ~ 27년 4월 20일 (화)\n연
+ 수 시작 27년 5월 11일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -66,8 +69,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270412
 DTEND;VALUE=DATE:20270413
 SUMMARY:사례로 배우는 여신법률(여신관리) 2기 접수 시작
-DESCRIPTION:접수 2027. 4/12(월) ~ 2027. 6/21(월)\n연수 시작 2027.
-  7/12(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 4월 12일 (월) ~ 27년 6월 21일 (월)\n연
+ 수 시작 27년 7월 12일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -88,8 +92,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
 SUMMARY:사례로 배우는 여신법률(여신관리) 2기 접수 마감
-DESCRIPTION:접수 2027. 4/12(월) ~ 2027. 6/21(월)\n연수 시작 2027.
-  7/12(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 4월 12일 (월) ~ 27년 6월 21일 (월)\n연
+ 수 시작 27년 7월 12일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -104,8 +109,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270712
 DTEND;VALUE=DATE:20270713
 SUMMARY:사례로 배우는 여신법률(여신관리) 2기 연수 시작
-DESCRIPTION:접수 2027. 4/12(월) ~ 2027. 6/21(월)\n연수 시작 2027.
-  7/12(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 4월 12일 (월) ~ 27년 6월 21일 (월)\n연
+ 수 시작 27년 7월 12일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -120,8 +126,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270621
 DTEND;VALUE=DATE:20270622
 SUMMARY:사례로 배우는 여신법률(여신관리) 3기 접수 시작
-DESCRIPTION:접수 2027. 6/21(월) ~ 2027. 8/31(화)\n연수 시작 2027.
-  9/21(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 21일 (월) ~ 27년 8월 31일 (화)\n연
+ 수 시작 27년 9월 21일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -142,8 +149,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270831
 DTEND;VALUE=DATE:20270901
 SUMMARY:사례로 배우는 여신법률(여신관리) 3기 접수 마감
-DESCRIPTION:접수 2027. 6/21(월) ~ 2027. 8/31(화)\n연수 시작 2027.
-  9/21(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 21일 (월) ~ 27년 8월 31일 (화)\n연
+ 수 시작 27년 9월 21일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -158,8 +166,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270921
 DTEND;VALUE=DATE:20270922
 SUMMARY:사례로 배우는 여신법률(여신관리) 3기 연수 시작
-DESCRIPTION:접수 2027. 6/21(월) ~ 2027. 8/31(화)\n연수 시작 2027.
-  9/21(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 21일 (월) ~ 27년 8월 31일 (화)\n연
+ 수 시작 27년 9월 21일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

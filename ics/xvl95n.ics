@@ -12,8 +12,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261109
 DTEND;VALUE=DATE:20261110
 SUMMARY:Coding Specialist (1급) 91회 접수 시작
-DESCRIPTION:접수 2026. 11/9(월) ~ 2027. 1/7(목)\n시험 2027. 1/9(토
- )\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 11월 9일 (월) ~ 27년 1월 7일 (목)\n시험
+  27년 1월 9일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -32,8 +33,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270107
 DTEND;VALUE=DATE:20270108
 SUMMARY:Coding Specialist (1급) 91회 접수 마감
-DESCRIPTION:접수 2026. 11/9(월) ~ 2027. 1/7(목)\n시험 2027. 1/9(토
- )\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 11월 9일 (월) ~ 27년 1월 7일 (목)\n시험
+  27년 1월 9일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -47,8 +49,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Coding Specialist (1급) 91회 시험
-DESCRIPTION:접수 2026. 11/9(월) ~ 2027. 1/7(목)\n시험 2027. 1/9(토
- )\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 11월 9일 (월) ~ 27년 1월 7일 (목)\n시험
+  27년 1월 9일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,8 +65,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Coding Specialist (1급) 92회 접수 시작
-DESCRIPTION:접수 2026. 12/14(월) ~ 2027. 2/11(목)\n시험 2027. 2/13(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 12월 14일 (월) ~ 27년 2월 11일 (목)\n시
+ 험 27년 2월 13일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -82,8 +86,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Coding Specialist (1급) 92회 접수 마감
-DESCRIPTION:접수 2026. 12/14(월) ~ 2027. 2/11(목)\n시험 2027. 2/13(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 12월 14일 (월) ~ 27년 2월 11일 (목)\n시
+ 험 27년 2월 13일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -97,8 +102,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Coding Specialist (1급) 92회 시험
-DESCRIPTION:접수 2026. 12/14(월) ~ 2027. 2/11(목)\n시험 2027. 2/13(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 12월 14일 (월) ~ 27년 2월 11일 (목)\n시
+ 험 27년 2월 13일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -112,8 +118,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270104
 DTEND;VALUE=DATE:20270105
 SUMMARY:Coding Specialist (1급) 93회 접수 시작
-DESCRIPTION:접수 2027. 1/4(월) ~ 2027. 3/4(목)\n시험 2027. 3/6(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 1월 4일 (월) ~ 27년 3월 4일 (목)\n시험 
+ 27년 3월 6일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -132,8 +139,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:Coding Specialist (1급) 93회 접수 마감
-DESCRIPTION:접수 2027. 1/4(월) ~ 2027. 3/4(목)\n시험 2027. 3/6(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 1월 4일 (월) ~ 27년 3월 4일 (목)\n시험 
+ 27년 3월 6일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -147,8 +155,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Coding Specialist (1급) 93회 시험
-DESCRIPTION:접수 2027. 1/4(월) ~ 2027. 3/4(목)\n시험 2027. 3/6(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 1월 4일 (월) ~ 27년 3월 4일 (목)\n시험 
+ 27년 3월 6일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -162,8 +171,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270201
 DTEND;VALUE=DATE:20270202
 SUMMARY:Coding Specialist (1급) 94회 접수 시작
-DESCRIPTION:접수 2027. 2/1(월) ~ 2027. 4/1(목)\n시험 2027. 4/3(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 1일 (월) ~ 27년 4월 1일 (목)\n시험 
+ 27년 4월 3일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -182,8 +192,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270401
 DTEND;VALUE=DATE:20270402
 SUMMARY:Coding Specialist (1급) 94회 접수 마감
-DESCRIPTION:접수 2027. 2/1(월) ~ 2027. 4/1(목)\n시험 2027. 4/3(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 1일 (월) ~ 27년 4월 1일 (목)\n시험 
+ 27년 4월 3일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -197,8 +208,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270403
 DTEND;VALUE=DATE:20270404
 SUMMARY:Coding Specialist (1급) 94회 시험
-DESCRIPTION:접수 2027. 2/1(월) ~ 2027. 4/1(목)\n시험 2027. 4/3(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 1일 (월) ~ 27년 4월 1일 (목)\n시험 
+ 27년 4월 3일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -212,8 +224,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270301
 DTEND;VALUE=DATE:20270302
 SUMMARY:Coding Specialist (1급) 95회 접수 시작
-DESCRIPTION:접수 2027. 3/1(월) ~ 2027. 4/29(목)\n시험 2027. 5/1(토
- )\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 1일 (월) ~ 27년 4월 29일 (목)\n시험
+  27년 5월 1일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -232,8 +245,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270429
 DTEND;VALUE=DATE:20270430
 SUMMARY:Coding Specialist (1급) 95회 접수 마감
-DESCRIPTION:접수 2027. 3/1(월) ~ 2027. 4/29(목)\n시험 2027. 5/1(토
- )\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 1일 (월) ~ 27년 4월 29일 (목)\n시험
+  27년 5월 1일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -247,8 +261,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:Coding Specialist (1급) 95회 시험
-DESCRIPTION:접수 2027. 3/1(월) ~ 2027. 4/29(목)\n시험 2027. 5/1(토
- )\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 1일 (월) ~ 27년 4월 29일 (목)\n시험
+  27년 5월 1일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -262,8 +277,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270405
 DTEND;VALUE=DATE:20270406
 SUMMARY:Coding Specialist (1급) 96회 접수 시작
-DESCRIPTION:접수 2027. 4/5(월) ~ 2027. 6/3(목)\n시험 2027. 6/5(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 4월 5일 (월) ~ 27년 6월 3일 (목)\n시험 
+ 27년 6월 5일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -282,8 +298,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270603
 DTEND;VALUE=DATE:20270604
 SUMMARY:Coding Specialist (1급) 96회 접수 마감
-DESCRIPTION:접수 2027. 4/5(월) ~ 2027. 6/3(목)\n시험 2027. 6/5(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 4월 5일 (월) ~ 27년 6월 3일 (목)\n시험 
+ 27년 6월 5일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -297,8 +314,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270605
 DTEND;VALUE=DATE:20270606
 SUMMARY:Coding Specialist (1급) 96회 시험
-DESCRIPTION:접수 2027. 4/5(월) ~ 2027. 6/3(목)\n시험 2027. 6/5(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 4월 5일 (월) ~ 27년 6월 3일 (목)\n시험 
+ 27년 6월 5일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -312,8 +330,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270503
 DTEND;VALUE=DATE:20270504
 SUMMARY:Coding Specialist (1급) 97회 접수 시작
-DESCRIPTION:접수 2027. 5/3(월) ~ 2027. 7/1(목)\n시험 2027. 7/3(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 5월 3일 (월) ~ 27년 7월 1일 (목)\n시험 
+ 27년 7월 3일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -332,8 +351,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270701
 DTEND;VALUE=DATE:20270702
 SUMMARY:Coding Specialist (1급) 97회 접수 마감
-DESCRIPTION:접수 2027. 5/3(월) ~ 2027. 7/1(목)\n시험 2027. 7/3(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 5월 3일 (월) ~ 27년 7월 1일 (목)\n시험 
+ 27년 7월 3일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -347,8 +367,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270703
 DTEND;VALUE=DATE:20270704
 SUMMARY:Coding Specialist (1급) 97회 시험
-DESCRIPTION:접수 2027. 5/3(월) ~ 2027. 7/1(목)\n시험 2027. 7/3(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 5월 3일 (월) ~ 27년 7월 1일 (목)\n시험 
+ 27년 7월 3일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -362,8 +383,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270607
 DTEND;VALUE=DATE:20270608
 SUMMARY:Coding Specialist (1급) 98회 접수 시작
-DESCRIPTION:접수 2027. 6/7(월) ~ 2027. 8/5(목)\n시험 2027. 8/7(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 7일 (월) ~ 27년 8월 5일 (목)\n시험 
+ 27년 8월 7일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -382,8 +404,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270805
 DTEND;VALUE=DATE:20270806
 SUMMARY:Coding Specialist (1급) 98회 접수 마감
-DESCRIPTION:접수 2027. 6/7(월) ~ 2027. 8/5(목)\n시험 2027. 8/7(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 7일 (월) ~ 27년 8월 5일 (목)\n시험 
+ 27년 8월 7일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -397,8 +420,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270807
 DTEND;VALUE=DATE:20270808
 SUMMARY:Coding Specialist (1급) 98회 시험
-DESCRIPTION:접수 2027. 6/7(월) ~ 2027. 8/5(목)\n시험 2027. 8/7(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 7일 (월) ~ 27년 8월 5일 (목)\n시험 
+ 27년 8월 7일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -412,8 +436,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270705
 DTEND;VALUE=DATE:20270706
 SUMMARY:Coding Specialist (1급) 99회 접수 시작
-DESCRIPTION:접수 2027. 7/5(월) ~ 2027. 9/2(목)\n시험 2027. 9/4(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 7월 5일 (월) ~ 27년 9월 2일 (목)\n시험 
+ 27년 9월 4일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -432,8 +457,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270902
 DTEND;VALUE=DATE:20270903
 SUMMARY:Coding Specialist (1급) 99회 접수 마감
-DESCRIPTION:접수 2027. 7/5(월) ~ 2027. 9/2(목)\n시험 2027. 9/4(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 7월 5일 (월) ~ 27년 9월 2일 (목)\n시험 
+ 27년 9월 4일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -447,8 +473,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270904
 DTEND;VALUE=DATE:20270905
 SUMMARY:Coding Specialist (1급) 99회 시험
-DESCRIPTION:접수 2027. 7/5(월) ~ 2027. 9/2(목)\n시험 2027. 9/4(토)
- \n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 7월 5일 (월) ~ 27년 9월 2일 (목)\n시험 
+ 27년 9월 4일 (토)\n접수 전에 주관처 공고를 확인하세요
+ .
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -462,8 +489,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:Coding Specialist (1급) 100회 접수 시작
-DESCRIPTION:접수 2027. 8/2(월) ~ 2027. 9/30(목)\n시험 2027. 10/2(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 8월 2일 (월) ~ 27년 9월 30일 (목)\n시험
+  27년 10월 2일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -482,8 +510,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270930
 DTEND;VALUE=DATE:20271001
 SUMMARY:Coding Specialist (1급) 100회 접수 마감
-DESCRIPTION:접수 2027. 8/2(월) ~ 2027. 9/30(목)\n시험 2027. 10/2(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 8월 2일 (월) ~ 27년 9월 30일 (목)\n시험
+  27년 10월 2일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -497,8 +526,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 SUMMARY:Coding Specialist (1급) 100회 시험
-DESCRIPTION:접수 2027. 8/2(월) ~ 2027. 9/30(목)\n시험 2027. 10/2(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 8월 2일 (월) ~ 27년 9월 30일 (목)\n시험
+  27년 10월 2일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -512,8 +542,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270906
 DTEND;VALUE=DATE:20270907
 SUMMARY:Coding Specialist (1급) 101회 접수 시작
-DESCRIPTION:접수 2027. 9/6(월) ~ 2027. 11/4(목)\n시험 2027. 11/6(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 9월 6일 (월) ~ 27년 11월 4일 (목)\n시험
+  27년 11월 6일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -532,8 +563,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271104
 DTEND;VALUE=DATE:20271105
 SUMMARY:Coding Specialist (1급) 101회 접수 마감
-DESCRIPTION:접수 2027. 9/6(월) ~ 2027. 11/4(목)\n시험 2027. 11/6(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 9월 6일 (월) ~ 27년 11월 4일 (목)\n시험
+  27년 11월 6일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -547,8 +579,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271106
 DTEND;VALUE=DATE:20271107
 SUMMARY:Coding Specialist (1급) 101회 시험
-DESCRIPTION:접수 2027. 9/6(월) ~ 2027. 11/4(목)\n시험 2027. 11/6(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 9월 6일 (월) ~ 27년 11월 4일 (목)\n시험
+  27년 11월 6일 (토)\n접수 전에 주관처 공고를 확인하세
+ 요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -562,8 +595,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271004
 DTEND;VALUE=DATE:20271005
 SUMMARY:Coding Specialist (1급) 102회 접수 시작
-DESCRIPTION:접수 2027. 10/4(월) ~ 2027. 12/2(목)\n시험 2027. 12/4(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 10월 4일 (월) ~ 27년 12월 2일 (목)\n시
+ 험 27년 12월 4일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -582,8 +616,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271202
 DTEND;VALUE=DATE:20271203
 SUMMARY:Coding Specialist (1급) 102회 접수 마감
-DESCRIPTION:접수 2027. 10/4(월) ~ 2027. 12/2(목)\n시험 2027. 12/4(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 10월 4일 (월) ~ 27년 12월 2일 (목)\n시
+ 험 27년 12월 4일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -597,8 +632,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20271204
 DTEND;VALUE=DATE:20271205
 SUMMARY:Coding Specialist (1급) 102회 시험
-DESCRIPTION:접수 2027. 10/4(월) ~ 2027. 12/2(목)\n시험 2027. 12/4(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 10월 4일 (월) ~ 27년 12월 2일 (목)\n시
+ 험 27년 12월 4일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

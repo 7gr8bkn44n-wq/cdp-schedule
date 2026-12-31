@@ -40,7 +40,7 @@ def fold(l):
     return o
 
 def esc(s): return re.sub(r'([\\;,])', r'\\\1', s).replace('\n', '\\n')
-def kd(d): x = D(d); return f'{x.year}. {x.month}/{x.day}({W[x.weekday()]})'
+def kd(d): x = D(d); return f'{x.year % 100}년 {x.month}월 {x.day}일 ({W[x.weekday()]})'
 
 def build():
     base = json.load(open(here + '/base.json', encoding='utf-8')); sched = json.load(open(here + '/sched.json', encoding='utf-8'))

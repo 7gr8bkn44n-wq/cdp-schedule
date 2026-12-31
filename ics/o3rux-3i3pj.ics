@@ -10,8 +10,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270309
 DTEND;VALUE=DATE:20270310
 SUMMARY:여신법률(담보관리)기초 2기 접수 시작
-DESCRIPTION:접수 2027. 3/9(화) ~ 2027. 5/19(수)\n연수 시작 2027. 
- 6/9(수)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 9일 (화) ~ 27년 5월 19일 (수)\n연수
+  시작 27년 6월 9일 (수)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -30,8 +31,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270519
 DTEND;VALUE=DATE:20270520
 SUMMARY:여신법률(담보관리)기초 2기 접수 마감
-DESCRIPTION:접수 2027. 3/9(화) ~ 2027. 5/19(수)\n연수 시작 2027. 
- 6/9(수)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 9일 (화) ~ 27년 5월 19일 (수)\n연수
+  시작 27년 6월 9일 (수)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -45,8 +47,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270609
 DTEND;VALUE=DATE:20270610
 SUMMARY:여신법률(담보관리)기초 2기 연수 시작
-DESCRIPTION:접수 2027. 3/9(화) ~ 2027. 5/19(수)\n연수 시작 2027. 
- 6/9(수)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 9일 (화) ~ 27년 5월 19일 (수)\n연수
+  시작 27년 6월 9일 (수)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

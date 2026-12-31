@@ -12,8 +12,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 SUMMARY:재무제표를 활용한 기업분석 1기 접수 시작
-DESCRIPTION:접수 2027. 3/4(목) ~ 2027. 5/14(금)\n연수 시작 2027. 
- 6/4(금)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 4일 (목) ~ 27년 5월 14일 (금)\n연수
+  시작 27년 6월 4일 (금)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -32,8 +33,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270514
 DTEND;VALUE=DATE:20270515
 SUMMARY:재무제표를 활용한 기업분석 1기 접수 마감
-DESCRIPTION:접수 2027. 3/4(목) ~ 2027. 5/14(금)\n연수 시작 2027. 
- 6/4(금)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 4일 (목) ~ 27년 5월 14일 (금)\n연수
+  시작 27년 6월 4일 (금)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -47,8 +49,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270604
 DTEND;VALUE=DATE:20270605
 SUMMARY:재무제표를 활용한 기업분석 1기 연수 시작
-DESCRIPTION:접수 2027. 3/4(목) ~ 2027. 5/14(금)\n연수 시작 2027. 
- 6/4(금)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 4일 (목) ~ 27년 5월 14일 (금)\n연수
+  시작 27년 6월 4일 (금)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,8 +65,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270519
 DTEND;VALUE=DATE:20270520
 SUMMARY:재무제표를 활용한 기업분석 2기 접수 시작
-DESCRIPTION:접수 2027. 5/19(수) ~ 2027. 7/29(목)\n연수 시작 2027.
-  8/19(목)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 5월 19일 (수) ~ 27년 7월 29일 (목)\n연
+ 수 시작 27년 8월 19일 (목)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -82,8 +86,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270729
 DTEND;VALUE=DATE:20270730
 SUMMARY:재무제표를 활용한 기업분석 2기 접수 마감
-DESCRIPTION:접수 2027. 5/19(수) ~ 2027. 7/29(목)\n연수 시작 2027.
-  8/19(목)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 5월 19일 (수) ~ 27년 7월 29일 (목)\n연
+ 수 시작 27년 8월 19일 (목)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -97,8 +102,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270819
 DTEND;VALUE=DATE:20270820
 SUMMARY:재무제표를 활용한 기업분석 2기 연수 시작
-DESCRIPTION:접수 2027. 5/19(수) ~ 2027. 7/29(목)\n연수 시작 2027.
-  8/19(목)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 5월 19일 (수) ~ 27년 7월 29일 (목)\n연
+ 수 시작 27년 8월 19일 (목)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

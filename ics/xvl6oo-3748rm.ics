@@ -10,8 +10,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20261214
 DTEND;VALUE=DATE:20261215
 SUMMARY:Coding Specialist (2급) 92회 접수 시작
-DESCRIPTION:접수 2026. 12/14(월) ~ 2027. 2/11(목)\n시험 2027. 2/13(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 12월 14일 (월) ~ 27년 2월 11일 (목)\n시
+ 험 27년 2월 13일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -30,8 +31,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:Coding Specialist (2급) 92회 접수 마감
-DESCRIPTION:접수 2026. 12/14(월) ~ 2027. 2/11(목)\n시험 2027. 2/13(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 12월 14일 (월) ~ 27년 2월 11일 (목)\n시
+ 험 27년 2월 13일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -45,8 +47,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Coding Specialist (2급) 92회 시험
-DESCRIPTION:접수 2026. 12/14(월) ~ 2027. 2/11(목)\n시험 2027. 2/13(
- 토)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 26년 12월 14일 (월) ~ 27년 2월 11일 (목)\n시
+ 험 27년 2월 13일 (토)\n접수 전에 주관처 공고를 확인하
+ 세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
