@@ -18,7 +18,12 @@ const init = env => ready ??= env.DB.batch([
   // 도착 확인. due: 보낸 알림, got: 휴대폰이 띄웠다고 답한 알림, n: 다시 보낸 횟수, at: 마지막으로 보낸 때, gt: 답이 온 때
   "CREATE TABLE IF NOT EXISTS ack(id TEXT PRIMARY KEY, due TEXT NOT NULL DEFAULT '', got TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL DEFAULT 0, gt INTEGER NOT NULL DEFAULT 0)",
   // 관리자가 D1 Console에서 휴대폰 한 대에 예약하는 시험 알림. at: 보낼 때, n: 보낸 횟수, last: 마지막으로 보낸 때, got: 휴대폰이 띄운 때
-  'CREATE TABLE IF NOT EXISTS demo(id TEXT PRIMARY KEY, at INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, got INTEGER NOT NULL DEFAULT 0)'
+  'CREATE TABLE IF NOT EXISTS demo(id TEXT PRIMARY KEY, at INTEGER NOT NULL, n INTEGER NOT NULL DEFAULT 0, last INTEGER NOT NULL DEFAULT 0, got INTEGER NOT NULL DEFAULT 0)',
+  // 전체 알림. 관리자가 D1 Console에서 한 줄 넣으면 본인 휴대폰에만 시험으로 가고, ok를 1로 바꾸면 모두에게 간다
+  // tab: 누르면 열 탭, at: 넣은 때, test·tid·tgot: 시험을 보낸 때·휴대폰·띄운 때, go: 전체 발송을 시작한 때
+  "CREATE TABLE IF NOT EXISTS notice(no INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL, body TEXT NOT NULL, tab TEXT NOT NULL DEFAULT '', at INTEGER NOT NULL DEFAULT (unixepoch()*1000), ok INTEGER NOT NULL DEFAULT 0, test INTEGER NOT NULL DEFAULT 0, tid TEXT NOT NULL DEFAULT '', tgot INTEGER NOT NULL DEFAULT 0, go INTEGER NOT NULL DEFAULT 0)",
+  // 전체 알림을 띄울 줄 아는 휴대폰. body: 암호화해 둔 신호, no: 마지막으로 보낸 알림 번호, got: 띄운 때
+  'CREATE TABLE IF NOT EXISTS hear(id TEXT PRIMARY KEY, body TEXT NOT NULL, no INTEGER NOT NULL DEFAULT 0, got INTEGER NOT NULL DEFAULT 0)'
 ].map(q => env.DB.prepare(q))).catch(e => { ready = null; throw e });
 
 // 알림 서비스에 신분을 밝히는 열쇠. 처음 실행될 때 만들어 데이터베이스에 보관한다
@@ -52,8 +57,8 @@ export const seal = async (p256dh, authKey, text) => {
   const ct = new Uint8Array(await S.encrypt({ name: 'AES-GCM', iv: await hk(ikm, salt, te.encode('Content-Encoding: nonce\0'), 12) }, key, cat(te.encode(text), new Uint8Array([2]))));
   return b64u(cat(salt, new Uint8Array([0, 0, 16, 0, 65]), as, ct));
 };
-const push = async (env, s, memo) => (await fetch(s.ep, { method: 'POST', body: un(s.body), headers: { Authorization: await auth(env, new URL(s.ep).origin, memo), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '28800', Urgency: 'high' } })).status;
-const drop = (env, id) => env.DB.batch([env.DB.prepare('DELETE FROM sub WHERE id=?').bind(id), env.DB.prepare('DELETE FROM pick WHERE sub=?').bind(id), env.DB.prepare('DELETE FROM ack WHERE id=?').bind(id), env.DB.prepare('DELETE FROM demo WHERE id=?').bind(id)]);
+const push = async (env, s, memo, ttl = 28800) => (await fetch(s.ep, { method: 'POST', body: un(s.body), headers: { Authorization: await auth(env, new URL(s.ep).origin, memo), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: String(ttl), Urgency: 'high' } })).status;
+const drop = (env, id) => env.DB.batch([env.DB.prepare('DELETE FROM sub WHERE id=?').bind(id), env.DB.prepare('DELETE FROM pick WHERE sub=?').bind(id), env.DB.prepare('DELETE FROM ack WHERE id=?').bind(id), env.DB.prepare('DELETE FROM demo WHERE id=?').bind(id), env.DB.prepare('DELETE FROM hear WHERE id=?').bind(id)]);
 const idOf = async ep => b64u(await S.digest('SHA-256', te.encode(ep)));
 
 const run = async (env, now) => {
@@ -93,11 +98,38 @@ const demo = async (env, now) => {
   return { demo: results.length, status: count };
 };
 
+// 전체 알림. 가장 최근에 넣은 한 건만 본다. 시험을 보낸 적이 없으면 ok가 1이어도 전체로 보내지 않는다
+const DAY = 864e5, calm = t => { const m = Math.floor((t + 324e5) / 6e4) % 1440; return m >= 540 && m < 1260 && !busy(t) }; // 오전 9시~오후 9시
+const notice = async (env, now) => {
+  await init(env); if (busy(now)) return;
+  const q = (s, ...a) => env.DB.prepare(s).bind(...a), n = await env.DB.prepare('SELECT * FROM notice ORDER BY no DESC LIMIT 1').first();
+  if (!n) return;
+  if (!n.test) { // 넣기 직전 10분 안에 '테스트 알림 보내기'를 마지막으로 누른 휴대폰 한 대에만 보낸다
+    if (now - n.at > 6e5) return;
+    const s = await q('SELECT s.id, s.ep, h.body FROM sub s LEFT JOIN hear h ON h.id=s.id WHERE s.tst<=?1 AND s.tst>?1-600000 ORDER BY s.tst DESC LIMIT 1', n.at + 999).first();
+    if (!s?.body) return;
+    await q('UPDATE notice SET test=?, tid=? WHERE no=?', now, s.id, n.no).run();
+    return { notice: n.no, test: await push(env, s, {}).catch(() => 0) };
+  }
+  if (!n.ok || !calm(now)) return;
+  if (!n.go) await q('UPDATE notice SET go=? WHERE no=?', n.go = now, n.no).run();
+  if (now - n.go > 3 * DAY) return;
+  const { results } = await q('SELECT s.id, s.ep, h.body FROM hear h JOIN sub s ON s.id=h.id WHERE h.no<>? LIMIT 40', n.no).all();
+  if (!results.length) return;
+  // 두 번 가지 않게 보내기 전에 먼저 적는다. 분명히 실패한 것만 처음 30분 동안 다시 보낸다
+  await q('UPDATE hear SET no=?1, got=0 WHERE id IN (SELECT value FROM json_each(?2))', n.no, JSON.stringify(results.map(s => s.id))).run();
+  const memo = {}, count = {}, bad = [];
+  await Promise.all(results.map(async s => { const st = await push(env, s, memo, 86400).catch(() => 0); count[st] = (count[st] || 0) + 1; if (st == 404 || st == 410) await drop(env, s.id); else if (st < 200 || st > 299) bad.push(s.id) }));
+  if (bad.length && now - n.go < 18e5) await q('UPDATE hear SET no=0 WHERE id IN (SELECT value FROM json_each(?))', JSON.stringify(bad)).run();
+  return { notice: n.no, sent: results.length, status: count };
+};
+
 const handle = async (req, env) => {
   const url = new URL(req.url), extra = env.TEST_HOST || '';
   if (req.method == 'GET' && url.pathname == '/key') { await init(env); return { key: (await vapid(env)).pub } }
   if (extra && url.pathname == '/run') return run(env, +url.searchParams.get('t')); // 내 컴퓨터에서 시험할 때만
   if (extra && url.pathname == '/demo') return await demo(env, +url.searchParams.get('t')) || {};
+  if (extra && url.pathname == '/cast') return await notice(env, +url.searchParams.get('t')) || {};
   if (req.method != 'POST' || req.headers.get('Origin') != env.APP) return [403, 'no'];
   const raw = await req.text(); if (raw.length > 20000) return [413, 'big'];
   let b, ep; try { b = JSON.parse(raw); ep = new URL(b.endpoint) } catch { return [400, 'bad'] }
@@ -106,10 +138,16 @@ const handle = async (req, env) => {
   if (url.pathname == '/unsub') { await drop(env, id); return { ok: 1 } }
   if (url.pathname == '/ack') { // 휴대폰이 앱을 열 때(got 없음)와 예약 알림을 띄웠을 때(got) 답한다
     if (!await q('SELECT 1 FROM sub WHERE id=?', id).first()) return [404, 'none'];
+    if (b.keys && !await q('SELECT 1 FROM hear WHERE id=?', id).first()) try { await q('INSERT OR IGNORE INTO hear(id, body) VALUES(?,?)', id, await seal(b.keys.p256dh, b.keys.auth, 'n')).run() } catch (e) { console.warn(String(e)) }
     if (b.got && !busy(Date.now()) && (await q('UPDATE demo SET got=? WHERE id=? AND n>0 AND got=0 AND last>?', Date.now(), id, Date.now() - 18e5).run()).meta.changes) return { ok: 1 };
     const t = Date.now(), k = CDP.kst(t), m = Math.floor((t + 324e5) / 6e4) % 1440, g = b.got && m >= (k.slot == 'a' ? 510 : 690) ? k.today + k.slot : '';
     await env.DB.batch([q('INSERT OR IGNORE INTO ack(id) VALUES(?)', id), ...g ? [q('UPDATE ack SET got=?, gt=? WHERE id=?', g, t, id)] : []]);
     return { ok: 1 };
+  }
+  if (url.pathname == '/notice') { // 전체 알림 신호를 받은 휴대폰이 문구를 가져간다. 보낸 적이 없는 휴대폰에는 주지 않는다
+    const n = await q('SELECT * FROM notice WHERE no=(SELECT no FROM hear WHERE id=?1) OR tid=?1 ORDER BY no DESC LIMIT 1', id).first(); if (!n) return [404, 'none'];
+    const t = Date.now(); await env.DB.batch([q('UPDATE notice SET tgot=? WHERE no=? AND tid=? AND tgot=0', t, n.no, id), q('UPDATE hear SET got=? WHERE id=? AND no=? AND got=0', t, id, n.no)]);
+    return { no: n.no, t: n.title, b: n.body, tab: n.tab };
   }
   if (url.pathname == '/test') {
     const s = await q('SELECT * FROM sub WHERE id=?', id).first(); if (!s) return [404, 'none'];
@@ -136,7 +174,7 @@ export default {
     catch (e) { console.error(e); return Response.json({ error: 'server' }, { status: 500, headers: h }) }
   },
   async scheduled(ev, env) {
-    if (ev.cron == '* * * * *') { const r = await demo(env, ev.scheduledTime); if (r) console.log(JSON.stringify(r)); return }
+    if (ev.cron == '* * * * *') { for (const f of [demo, notice]) { const r = await f(env, ev.scheduledTime).catch(e => { console.error(e) }); if (r) console.log(JSON.stringify(r)) } return }
     console.log(JSON.stringify(await run(env, ev.scheduledTime)));
   }
 };
