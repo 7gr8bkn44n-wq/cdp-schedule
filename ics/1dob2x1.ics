@@ -14,8 +14,9 @@ DTSTART;VALUE=DATE:20270308
 DTEND;VALUE=DATE:20270309
 SUMMARY:좋은기업 나쁜기업 이상한기업 여신심사 핵심… 
  1기 접수 시작
-DESCRIPTION:접수 2027. 3/8(월) ~ 2027. 6/1(화)\n연수 시작 2027. 6
- /8(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 8일 (월) ~ 27년 6월 1일 (화)\n연수 
+ 시작 27년 6월 8일 (화)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -37,8 +38,9 @@ DTSTART;VALUE=DATE:20270601
 DTEND;VALUE=DATE:20270602
 SUMMARY:좋은기업 나쁜기업 이상한기업 여신심사 핵심… 
  1기 접수 마감
-DESCRIPTION:접수 2027. 3/8(월) ~ 2027. 6/1(화)\n연수 시작 2027. 6
- /8(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 8일 (월) ~ 27년 6월 1일 (화)\n연수 
+ 시작 27년 6월 8일 (화)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -54,8 +56,9 @@ DTSTART;VALUE=DATE:20270608
 DTEND;VALUE=DATE:20270609
 SUMMARY:좋은기업 나쁜기업 이상한기업 여신심사 핵심… 
  1기 연수 시작
-DESCRIPTION:접수 2027. 3/8(월) ~ 2027. 6/1(화)\n연수 시작 2027. 6
- /8(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 3월 8일 (월) ~ 27년 6월 1일 (화)\n연수 
+ 시작 27년 6월 8일 (화)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -71,8 +74,9 @@ DTSTART;VALUE=DATE:20270816
 DTEND;VALUE=DATE:20270817
 SUMMARY:좋은기업 나쁜기업 이상한기업 여신심사 핵심… 
  2기 접수 시작
-DESCRIPTION:접수 2027. 8/16(월) ~ 2027. 11/9(화)\n연수 시작 2027.
-  11/16(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 8월 16일 (월) ~ 27년 11월 9일 (화)\n연
+ 수 시작 27년 11월 16일 (화)\n접수 전에 주관처 공고를 
+ 확인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -94,8 +98,9 @@ DTSTART;VALUE=DATE:20271109
 DTEND;VALUE=DATE:20271110
 SUMMARY:좋은기업 나쁜기업 이상한기업 여신심사 핵심… 
  2기 접수 마감
-DESCRIPTION:접수 2027. 8/16(월) ~ 2027. 11/9(화)\n연수 시작 2027.
-  11/16(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 8월 16일 (월) ~ 27년 11월 9일 (화)\n연
+ 수 시작 27년 11월 16일 (화)\n접수 전에 주관처 공고를 
+ 확인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -111,8 +116,9 @@ DTSTART;VALUE=DATE:20271116
 DTEND;VALUE=DATE:20271117
 SUMMARY:좋은기업 나쁜기업 이상한기업 여신심사 핵심… 
  2기 연수 시작
-DESCRIPTION:접수 2027. 8/16(월) ~ 2027. 11/9(화)\n연수 시작 2027.
-  11/16(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 8월 16일 (월) ~ 27년 11월 9일 (화)\n연
+ 수 시작 27년 11월 16일 (화)\n접수 전에 주관처 공고를 
+ 확인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

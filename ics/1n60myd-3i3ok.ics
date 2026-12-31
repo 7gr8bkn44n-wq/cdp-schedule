@@ -11,8 +11,9 @@ DTSTART;VALUE=DATE:20270206
 DTEND;VALUE=DATE:20270207
 SUMMARY:라이프사이클에 따른 개인자산관리 1기 접수 시
  작
-DESCRIPTION:접수 2027. 2/6(토) ~ 2027. 4/15(목)\n연수 시작 2027. 
- 5/6(목)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 6일 (토) ~ 27년 4월 15일 (목)\n연수
+  시작 27년 5월 6일 (목)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -34,8 +35,9 @@ DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:라이프사이클에 따른 개인자산관리 1기 접수 마
  감
-DESCRIPTION:접수 2027. 2/6(토) ~ 2027. 4/15(목)\n연수 시작 2027. 
- 5/6(목)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 6일 (토) ~ 27년 4월 15일 (목)\n연수
+  시작 27년 5월 6일 (목)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -51,8 +53,9 @@ DTSTART;VALUE=DATE:20270506
 DTEND;VALUE=DATE:20270507
 SUMMARY:라이프사이클에 따른 개인자산관리 1기 연수 시
  작
-DESCRIPTION:접수 2027. 2/6(토) ~ 2027. 4/15(목)\n연수 시작 2027. 
- 5/6(목)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 6일 (토) ~ 27년 4월 15일 (목)\n연수
+  시작 27년 5월 6일 (목)\n접수 전에 주관처 공고를 확인
+ 하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY

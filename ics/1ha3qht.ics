@@ -12,8 +12,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270211
 DTEND;VALUE=DATE:20270212
 SUMMARY:알기쉬운 부동산경매실무 1기 접수 시작
-DESCRIPTION:접수 2027. 2/11(목) ~ 2027. 4/20(화)\n연수 시작 2027.
-  5/11(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 11일 (목) ~ 27년 4월 20일 (화)\n연
+ 수 시작 27년 5월 11일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -32,8 +33,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270420
 DTEND;VALUE=DATE:20270421
 SUMMARY:알기쉬운 부동산경매실무 1기 접수 마감
-DESCRIPTION:접수 2027. 2/11(목) ~ 2027. 4/20(화)\n연수 시작 2027.
-  5/11(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 11일 (목) ~ 27년 4월 20일 (화)\n연
+ 수 시작 27년 5월 11일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -47,8 +49,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270511
 DTEND;VALUE=DATE:20270512
 SUMMARY:알기쉬운 부동산경매실무 1기 연수 시작
-DESCRIPTION:접수 2027. 2/11(목) ~ 2027. 4/20(화)\n연수 시작 2027.
-  5/11(화)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 2월 11일 (목) ~ 27년 4월 20일 (화)\n연
+ 수 시작 27년 5월 11일 (화)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -62,8 +65,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:알기쉬운 부동산경매실무 2기 접수 시작
-DESCRIPTION:접수 2027. 6/20(일) ~ 2027. 8/30(월)\n연수 시작 2027.
-  9/20(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 20일 (일) ~ 27년 8월 30일 (월)\n연
+ 수 시작 27년 9월 20일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -82,8 +86,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270830
 DTEND;VALUE=DATE:20270831
 SUMMARY:알기쉬운 부동산경매실무 2기 접수 마감
-DESCRIPTION:접수 2027. 6/20(일) ~ 2027. 8/30(월)\n연수 시작 2027.
-  9/20(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 20일 (일) ~ 27년 8월 30일 (월)\n연
+ 수 시작 27년 9월 20일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
@@ -97,8 +102,9 @@ DTSTAMP:20261230T000000Z
 DTSTART;VALUE=DATE:20270920
 DTEND;VALUE=DATE:20270921
 SUMMARY:알기쉬운 부동산경매실무 2기 연수 시작
-DESCRIPTION:접수 2027. 6/20(일) ~ 2027. 8/30(월)\n연수 시작 2027.
-  9/20(월)\n접수 전에 주관처 공고를 확인하세요.
+DESCRIPTION:접수 27년 6월 20일 (일) ~ 27년 8월 30일 (월)\n연
+ 수 시작 27년 9월 20일 (월)\n접수 전에 주관처 공고를 확
+ 인하세요.
 TRANSP:TRANSPARENT
 BEGIN:VALARM
 ACTION:DISPLAY
