@@ -17,7 +17,9 @@ const put=async(k,v)=>{const d=await kv();return new Promise((y,n)=>{const t=d.t
 const ack=async got=>{const srv=await get('srv'),s=srv&&await self.registration.pushManager.getSubscription();if(s)await fetch(srv+'/ack',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:s.endpoint,...got&&{got:1}}),signal:AbortSignal.timeout?.(8000)})};
 // 앱이 닫혀 있을 때 저장소나 인터넷이 멈춰도 알림은 반드시 띄운다. 7초 안에 내용을 못 만들면 기본 문구로 알린다
 const wait=ms=>new Promise(y=>setTimeout(y,ms));
-const note=(t,b,tag,data)=>self.registration.showNotification(t,{body:b,tag,data,icon:'icon-192.png',badge:'badge-96.png',lang:'ko'});
+// 다시 보낸 알림이 겹치면 같은 알림(tag) 중 가장 나중 것만 남긴다. 아이폰은 tag가 같아도 스스로 합치지 않는다
+const note=async(t,b,tag,data)=>{await self.registration.showNotification(t,{body:b,tag,data:{...data,at:Date.now()+Math.random()},icon:'icon-192.png',badge:'badge-96.png',lang:'ko'});
+ try{const L=(await Promise.race([self.registration.getNotifications({tag}),wait(2000).then(()=>[])])).filter(n=>n.tag==tag),m=Math.max(...L.map(n=>n.data?.at||0));for(const n of L)if((n.data?.at||0)<m)n.close()}catch{}};
 // 알림을 누르면 열 과정과 회차
 const dat=L=>({c:[...new Set(L.map(i=>i.c))],k:L.map(i=>i.c+'|'+i.k)});
 const make=async()=>{
