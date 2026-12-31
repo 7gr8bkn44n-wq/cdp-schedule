@@ -6,14 +6,16 @@ const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,
 const un = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
 const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let i = 0; for (const x of a) { o.set(x, i); i += x.length } return o };
 const HOST = /^(web\.push\.apple\.com|fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|[a-z0-9-]+\.notify\.windows\.com)$/;
-const BATCH = 45;
+const BATCH = 45, AGAIN = 2, GAP = 290000; // 답이 없으면 5분 간격으로 두 번까지 다시 보낸다
 
 let ready;
 const init = env => ready ??= env.DB.batch([
   'CREATE TABLE IF NOT EXISTS conf(k TEXT PRIMARY KEY, v TEXT)',
   "CREATE TABLE IF NOT EXISTS sub(id TEXT PRIMARY KEY, ep TEXT NOT NULL, body TEXT NOT NULL, sent TEXT NOT NULL DEFAULT '', tst INTEGER NOT NULL DEFAULT 0, upd INTEGER NOT NULL)",
   'CREATE TABLE IF NOT EXISTS pick(sub TEXT NOT NULL, c TEXT NOT NULL, done TEXT NOT NULL, PRIMARY KEY(sub, c)) WITHOUT ROWID',
-  'CREATE INDEX IF NOT EXISTS pick_c ON pick(c)'
+  'CREATE INDEX IF NOT EXISTS pick_c ON pick(c)',
+  // 도착 확인. due: 보낸 알림, got: 휴대폰이 띄웠다고 답한 알림, n: 다시 보낸 횟수, at: 마지막으로 보낸 때, gt: 답이 온 때
+  "CREATE TABLE IF NOT EXISTS ack(id TEXT PRIMARY KEY, due TEXT NOT NULL DEFAULT '', got TEXT NOT NULL DEFAULT '', n INTEGER NOT NULL DEFAULT 0, at INTEGER NOT NULL DEFAULT 0, gt INTEGER NOT NULL DEFAULT 0)"
 ].map(q => env.DB.prepare(q))).catch(e => { ready = null; throw e });
 
 // 알림 서비스에 신분을 밝히는 열쇠. 처음 실행될 때 만들어 데이터베이스에 보관한다
@@ -48,7 +50,7 @@ export const seal = async (p256dh, authKey, text) => {
   return b64u(cat(salt, new Uint8Array([0, 0, 16, 0, 65]), as, ct));
 };
 const push = async (env, s, memo) => (await fetch(s.ep, { method: 'POST', body: un(s.body), headers: { Authorization: await auth(env, new URL(s.ep).origin, memo), 'Content-Encoding': 'aes128gcm', 'Content-Type': 'application/octet-stream', TTL: '28800', Urgency: 'high' } })).status;
-const drop = (env, id) => env.DB.batch([env.DB.prepare('DELETE FROM sub WHERE id=?').bind(id), env.DB.prepare('DELETE FROM pick WHERE sub=?').bind(id)]);
+const drop = (env, id) => env.DB.batch([env.DB.prepare('DELETE FROM sub WHERE id=?').bind(id), env.DB.prepare('DELETE FROM pick WHERE sub=?').bind(id), env.DB.prepare('DELETE FROM ack WHERE id=?').bind(id)]);
 const idOf = async ep => b64u(await S.digest('SHA-256', te.encode(ep)));
 
 const run = async (env, now) => {
@@ -60,15 +62,20 @@ const run = async (env, now) => {
   await init(env);
   const { results } = await env.DB.prepare("SELECT s.id, s.ep, s.body, json_group_array(json_object('c', p.c, 'done', p.done)) AS ps FROM sub s JOIN pick p ON p.sub=s.id WHERE s.sent<>?1 AND p.c IN (SELECT value FROM json_each(?2)) GROUP BY s.id LIMIT " + BATCH)
     .bind(today + slot, JSON.stringify([...new Set(items.map(i => i.c))])).all();
-  const memo = {}, ok = [], count = {};
+  const memo = {}, ok = [], out = [], count = {}, again = {};
   await Promise.all(results.map(async s => {
     const picks = JSON.parse(s.ps).map(p => ({ c: p.c, done: p.done ? p.done.split(',') : [] }));
     if (!CDP.mine(items, picks).length) return ok.push(s.id);
     const st = await push(env, s, memo).catch(() => 0); count[st] = (count[st] || 0) + 1;
-    if (st == 404 || st == 410) await drop(env, s.id); else if (st >= 200 && st < 300) ok.push(s.id);
+    if (st == 404 || st == 410) await drop(env, s.id); else if (st >= 200 && st < 300) { ok.push(s.id); out.push(s.id) }
   }));
   if (ok.length) await env.DB.prepare('UPDATE sub SET sent=?1 WHERE id IN (SELECT value FROM json_each(?2))').bind(today + slot, JSON.stringify(ok)).run();
-  return { today, slot, items: items.length, picked: results.length, status: count };
+  // 도착 확인을 할 줄 아는 휴대폰(ack 줄이 있는 휴대폰)만 기다렸다가 다시 보낸다
+  if (out.length) await env.DB.prepare('UPDATE ack SET due=?1, n=0, at=?2 WHERE id IN (SELECT value FROM json_each(?3))').bind(today + slot, now, JSON.stringify(out)).run();
+  const late = BATCH > results.length ? (await env.DB.prepare('SELECT s.id, s.ep, s.body FROM ack a JOIN sub s ON s.id=a.id WHERE a.due=?1 AND a.got<>?1 AND a.n<?2 AND a.at<=?3 LIMIT ?4').bind(today + slot, AGAIN, now - GAP, BATCH - results.length).all()).results : [];
+  if (late.length) await env.DB.prepare('UPDATE ack SET n=n+1, at=?1 WHERE id IN (SELECT value FROM json_each(?2))').bind(now, JSON.stringify(late.map(s => s.id))).run();
+  await Promise.all(late.map(async s => { const st = await push(env, s, memo).catch(() => 0); again[st] = (again[st] || 0) + 1; if (st == 404 || st == 410) await drop(env, s.id) }));
+  return { today, slot, items: items.length, picked: results.length, status: count, again };
 };
 
 const handle = async (req, env) => {
@@ -81,6 +88,12 @@ const handle = async (req, env) => {
   if (b.endpoint.length > 1000 || !(ep.protocol == 'https:' && HOST.test(ep.hostname) || extra && ep.host == extra)) return [400, 'endpoint'];
   await init(env); const id = await idOf(b.endpoint), q = (s, ...a) => env.DB.prepare(s).bind(...a);
   if (url.pathname == '/unsub') { await drop(env, id); return { ok: 1 } }
+  if (url.pathname == '/ack') { // 휴대폰이 앱을 열 때(got 없음)와 예약 알림을 띄웠을 때(got) 답한다
+    if (!await q('SELECT 1 FROM sub WHERE id=?', id).first()) return [404, 'none'];
+    const t = Date.now(), k = CDP.kst(t), m = Math.floor((t + 324e5) / 6e4) % 1440, g = b.got && m >= (k.slot == 'a' ? 510 : 690) ? k.today + k.slot : '';
+    await env.DB.batch([q('INSERT OR IGNORE INTO ack(id) VALUES(?)', id), ...g ? [q('UPDATE ack SET got=?, gt=? WHERE id=?', g, t, id)] : []]);
+    return { ok: 1 };
+  }
   if (url.pathname == '/test') {
     const s = await q('SELECT * FROM sub WHERE id=?', id).first(); if (!s) return [404, 'none'];
     if (Date.now() - s.tst < 20000) return [429, 'wait'];
