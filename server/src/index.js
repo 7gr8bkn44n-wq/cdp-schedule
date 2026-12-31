@@ -1,5 +1,6 @@
 // CDP 일정 알림 서버 (Cloudflare Workers + D1)
 // 저장하는 것: 기기의 알림 주소, 관심 과정 코드, 신청한 회차. 이름·사번·메모는 받지 않는다.
+// 이 저장소의 main에 합치면 Cloudflare가 자동으로 새 버전을 올린다 (Root directory: server)
 import '../../plan.js';
 const { CDP } = globalThis, te = new TextEncoder(), S = crypto.subtle;
 const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
